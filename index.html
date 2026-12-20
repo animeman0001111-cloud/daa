@@ -47,7 +47,7 @@ ul{padding-left:20px}li{margin:3px 0}
 .dg{width:100%;max-width:560px;display:block;margin:12px auto}.dg circle,.dg rect{fill:var(--card);stroke:var(--ac);stroke-width:2}.dg text{fill:var(--tx);font:600 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.dg line{stroke:var(--mu);stroke-width:1.5;opacity:.6}.dg line.t{stroke:var(--ac2);stroke-width:3;opacity:1}.dg .hl{fill:var(--ac);stroke:var(--ac)}.dg .hl+text{fill:var(--bg)}
 .bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin:14px 0 34px}.bars div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;position:relative}.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font:12px system-ui,sans-serif;color:var(--mu)}.cap{text-align:center;color:var(--mu);font-size:14px;margin:0}
 @media(max-width:820px){main{padding:calc(70px + env(safe-area-inset-top,0px)) 16px 60px}}
-
+ 
 body.lab{--bg:#fdf3f6;--card:#fffafb;--tx:#6b3a52;--mu:#9a6a82;--ac:#8b3a62;--ac2:#d4668f;--bd:#f2d2de;--code:#2a2230;--ct:#f6e9ef;--tbg:#ffffff;--tg:#3d5a45;--to:#8a4a68;--tin:#3a2a33}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.lab{--bg:#1c1118;--card:#27181f;--tx:#f3dce6;--mu:#c79bb0;--ac:#f4a3c2;--ac2:#f48fb1;--bd:#4a2a3a;--code:#150c12;--ct:#f6e9ef;--tbg:#150c12;--tg:#9de0b8;--to:#f4a3c2;--tin:#f3dce6}}
 :root[data-theme="dark"] body.lab{--bg:#1c1118;--card:#27181f;--tx:#f3dce6;--mu:#c79bb0;--ac:#f4a3c2;--ac2:#f48fb1;--bd:#4a2a3a;--code:#150c12;--ct:#f6e9ef;--tbg:#150c12;--tg:#9de0b8;--to:#f4a3c2;--tin:#f3dce6}
@@ -80,7 +80,7 @@ body.lab table th{color:var(--ac)}
 .done{text-align:center;font:700 20px system-ui,sans-serif;color:var(--ac);background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:18px 0}
 .lfoot{text-align:center;color:var(--mu);font:12px/1.9 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 0}
 .lfoot b{display:block;color:var(--ac);letter-spacing:.08em}
-
+ 
 #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--card);border-bottom:1px solid var(--bd);font-family:system-ui,sans-serif}
 #bar a{color:var(--ac);font:700 17px Georgia,serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #burger,#closeMenu{font-size:20px;line-height:1;padding:7px 12px;border-radius:10px}
@@ -95,7 +95,7 @@ aside .logo{padding-right:46px}
 .rcard{border:1px solid var(--bd);border-radius:14px;padding:16px 18px;background:var(--card)}.rcard h3{margin:0 0 6px;font-size:15px}.rcard p{margin:0}
 .take{border-left:5px solid var(--ac2);border-radius:6px 0 0 6px;padding:8px 0 8px 18px;margin:18px 0 4px}
 .lsec ul{margin:.4em 0}
-
+ 
 .ptree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 .ptree .col{display:flex;flex-direction:column;align-items:center;gap:6px}
 .nb{border:2px solid var(--ac2);background:var(--bg);border-radius:10px;padding:6px 12px;font:600 14px ui-monospace,Menlo,monospace;text-align:center;color:var(--tx)}
@@ -115,7 +115,7 @@ aside .logo{padding-right:46px}
 <main id="app"></main>
 <script>
 /* ===== EDIT YOUR PERSONAL DETAILS HERE ===== */
-const ME={name:"Aarav Kulkarni",usn:"01FE25BCS101",roll:"101",teacher:"Prof. R. Hegde",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026"};
+const ME={name:"N.B.Varun",usn:"01FE25BCS101",roll:"438",teacher:"Prof. Sahana Dodamani",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026"};
 /* ============================================ */
 const T=[
 {id:"master",ic:"📐",t:"Master’s Theorem",b:"Solve divide-and-conquer recurrences in three cases.",
@@ -185,7 +185,7 @@ for (int lv = level; lv >= 0; lv--)
         cur = cur->next[lv];
 cur = cur->next[0];
 return cur && cur->key == key;     // search
-
+ 
 int randomLevel() { int l = 0; while (rand() % 2 && l < MAX) l++; return l; }`,
  tests:[["Search present","6\n5 10 15 20 25 30\nsearch 25","Level 0: 5 10 15 20 25 30\nFound 25"],["Search absent","5\n5 10 15 20 25\nsearch 17","Level 0: 5 10 15 20 25\n17 not found"]],
  x:"Expected O(log n) per operation; random levels mean worst case O(n). Level 0 is always sorted, so that line is deterministic."}},
@@ -273,7 +273,7 @@ dry:[["Tour","Cost"],[["0 1 2 3 0","10 + 35 + 30 + 20 = 95"],["0 1 3 2 0","10 + 
 cmp:[["Feature","Brute force","Held–Karp DP"],[["Time","O(n!)","O(n²·2ⁿ)"],["Space","O(n)","O(n·2ⁿ)"],["Exact answer","Yes","Yes"],["Practical size","About 10 cities","About 20 cities"]]],
 bars:[["3","4","5","6","7","8"],[3,5,10,25,55,95],"cities (tours = (n−1)!)"],
 conc:"Brute force found the optimal tour of cost 80 and showed how quickly the number of tours grows."}};
-
+ 
 /* ===== LAB-REPORT DATA (PDF layout) ===== */
 T.find(x=>x.id=="skiplists").lab.tests.push(["Boundary: single key","1\n42\nsearch 42","Level 0: 42\nFound 42"]);
 T.find(x=>x.id=="tsp").lab.tests.push(["Boundary: two cities","2\n0 5\n5 0","Minimum cost: 10\nBest tour: 0 1 0"]);
@@ -429,7 +429,7 @@ return pageTabs(x,"t")
 +sec("11. Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Understand permutations and combinations.","Calculate the number of possible subsets.","Generate arrangements systematically.","Understand how backtracking works.","Analyse the complexity of combinatorial generation."])}`)
 +sec("12. Conclusion","<p>Combinatorial generation is an important concept in algorithm design. It helps in systematically producing possible arrangements, selections and solutions. Techniques such as permutations, combinations and backtracking are widely used in computational problem-solving and optimisation.</p>")
 +`<div class="lfoot"><b>DAA Self Learning Portfolio</b>Generating Combinatorial Problems<br>Blush Pink Edition</div>`}};
-
+ 
 /* ===== THEORY PAGES IN PDF LAYOUT (all topics) ===== */
 const tN=(t,c)=>`<div class="nb${c?" "+c:""}">${t}</div>`,tA='<div class="ar">↓</div>';
 const tEx=(t,d,l)=>`<div class="rcard" style="margin:12px 0"><h3>${t}</h3><p>${d}</p><pre class="io">${esc(l)}</pre></div>`;
@@ -438,7 +438,7 @@ const tCx=a=>a.map(t=>`<div class="tcx">${t}</div>`).join("");
 const tChips=a=>`<div class="chips">${a.map(t=>tN(t)).join("")}</div>`;
 const tPage=(x,title,lead,S)=>pageTabs(x,"t")+`<div class="lhero"><div class="tag">DAA Self Learning Portfolio</div><h1>${title}</h1><p class="lead">${lead}</p></div>`+S.map((q,i)=>`<section class="lsec"><h2>${i+1}. ${q[0]}</h2>${q[1]}</section>`).join("")+`<div class="lfoot"><b>DAA Self Learning Portfolio</b>${title}<br>Blush Pink Edition</div>`;
 const tLi=(h,a)=>`<h3>${h}</h3>${list(a)}`;
-
+ 
 TH2.master=x=>tPage(x,"Master’s Theorem","Solving divide-and-conquer recurrences quickly and systematically.",[
 ["Introduction",`<p>The Master’s Theorem is a tool in Design and Analysis of Algorithms for finding the running time of recursive algorithms whose cost can be written as T(n) = aT(n/b) + f(n).</p><p>It gives the asymptotic answer directly, without expanding the recurrence by hand. It is used mainly for divide-and-conquer algorithms that split a problem into equal-sized subproblems, solve them recursively and then combine the results.</p><p>Knowing the running time before writing the code helps us compare algorithms and avoid designs that are too slow.</p>`],
 ["Description of the Topic",`<p>A divide-and-conquer algorithm divides the problem, solves the subproblems recursively and combines their answers. The recurrence T(n) = aT(n/b) + f(n) records this cost.</p><p><b>Important concepts:</b></p><ul><li><b>a:</b> the number of recursive subproblems (a ≥ 1).</li><li><b>b:</b> the factor by which the input shrinks (b &gt; 1), so each subproblem has size n/b.</li><li><b>f(n):</b> the work done outside the recursive calls, such as dividing and combining.</li><li><b>p = log<sub>b</sub>(a):</b> the critical exponent; n<sup>p</sup> is roughly the number of leaves of the recursion tree.</li></ul>${tCx(["T(n) = aT(n/b) + f(n)","p = log_b(a), then compare f(n) with n^p"])}<h4>The three cases</h4><ul><li><b>Case 1:</b> f(n) = O(n<sup>p−ε</sup>) for some ε &gt; 0 → T(n) = Θ(n<sup>p</sup>). The recursion dominates.</li><li><b>Case 2:</b> f(n) = Θ(n<sup>p</sup> · log<sup>k</sup> n) with k ≥ 0 → T(n) = Θ(n<sup>p</sup> · log<sup>k+1</sup> n). The work is balanced.</li><li><b>Case 3:</b> f(n) = Ω(n<sup>p+ε</sup>) for some ε &gt; 0 and a·f(n/b) ≤ c·f(n) for some c &lt; 1 (the regularity condition) → T(n) = Θ(f(n)). The outside work dominates.</li></ul>`],
@@ -461,7 +461,7 @@ TH2.master=x=>tPage(x,"Master’s Theorem","Solving divide-and-conquer recurrenc
 ["Advantages and Limitations",tLi("Advantages",["Gives the answer in a few steps without expanding the recurrence.","Works for a very large family of divide-and-conquer algorithms.","Shows clearly which part of the algorithm (leaves or combine step) dominates the cost."])+tLi("Limitations",["Applies only to recurrences of the form aT(n/b) + f(n) with equal subproblem sizes.","Leaves gaps between the cases where it gives no answer.","Case 3 needs the regularity condition to be checked."])],
 ["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Write the recurrence of a divide-and-conquer algorithm.","Identify a, b and f(n) and compute p = log_b(a).","Decide which of the three cases applies.","Solve recurrences such as binary search, merge sort and Strassen’s algorithm.","Recognise when the theorem cannot be used."])}`],
 ["Conclusion","<p>The Master’s Theorem is a quick and reliable way to analyse divide-and-conquer algorithms. By comparing the outside work f(n) with n<sup>p</sup>, we can read off the running time directly. Together with the recursion-tree and substitution methods, it is a core tool for algorithm analysis.</p>"]]);
-
+ 
 TH2.strassen=x=>tPage(x,"Strassen’s Matrix Multiplication","Seven recursive multiplications instead of eight, and what that does to the running time.",[
 ["Introduction",`<p>Strassen’s algorithm, introduced by Volker Strassen in 1969, multiplies two n × n matrices faster than the usual method. It is a divide-and-conquer algorithm that splits each matrix into four quadrants and computes only seven recursive products instead of the usual eight.</p><p>The saving is paid for with a few extra additions and subtractions of matrices, which are cheap compared with multiplication. Repeated at every level of the recursion, saving one multiplication lowers the exponent in the running time from 3 to about 2.807.</p>`],
 ["Description of the Topic",`<p>Split A, B and the result C into four equal quadrants. The ordinary method needs eight half-size multiplications to build C; Strassen’s method needs seven.</p><p><b>Important concepts:</b></p><ul><li><b>Quadrants:</b> A11, A12, A21, A22 (and similarly for B and C), each of size n/2 × n/2.</li><li><b>Seven products:</b> P1 to P7, each formed from sums or differences of quadrants.</li><li><b>Combination:</b> the four quadrants of C are rebuilt from P1 to P7 using only additions and subtractions.</li><li><b>Padding:</b> if n is not a power of two, the matrices are padded with zeros up to the next power of two.</li></ul>${tCx(["T(n) = 7T(n/2) + O(n²) = Θ(n^2.807)"])}${tb2(["Product","Formula"],[["P1","(A11 + A22)(B11 + B22)"],["P2","(A21 + A22) B11"],["P3","A11 (B12 − B22)"],["P4","A22 (B21 − B11)"],["P5","(A11 + A12) B22"],["P6","(A21 − A11)(B11 + B12)"],["P7","(A12 − A22)(B21 + B22)"]])}`],
@@ -491,7 +491,7 @@ TH2.strassen=x=>tPage(x,"Strassen’s Matrix Multiplication","Seven recursive mu
 ["Advantages and Limitations",tLi("Advantages",["Lower asymptotic running time than the conventional method.","A clear example of how divide and conquer can reduce work.","Reduces the number of multiplications, which matter most for large entries."])+tLi("Limitations",["Larger constant factors and extra additions make it slower for small matrices.","Needs extra memory for temporary matrices and padding.","Can be less numerically stable than the conventional method.","Practical only above a size threshold; libraries switch to the ordinary method for small blocks."])],
 ["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Explain how Strassen reduces eight multiplications to seven.","Compute P1 to P7 and rebuild C for a 2 × 2 example.","Derive and solve the recurrence T(n) = 7T(n/2) + O(n²).","Handle sizes that are not powers of two using padding.","Compare Strassen’s method with the conventional method."])}`],
 ["Conclusion","<p>Strassen’s algorithm shows that clever algebra can beat the obvious method. By using seven recursive multiplications instead of eight, it improves the running time to Θ(n<sup>2.807</sup>), although in practice it pays off only for large matrices.</p>"]]);
-
+ 
 TH2.toposort=x=>tPage(x,"Topological Sorting","Ordering the tasks of a dependency graph so that every prerequisite comes first.",[
 ["Introduction",`<p>Topological sorting arranges the vertices of a directed acyclic graph (DAG) in a line so that for every edge U → V, vertex U appears before vertex V.</p><p>It is used whenever some tasks depend on others, for example course prerequisites or the order in which files must be compiled. If the dependencies contain a cycle, no valid order exists, and the algorithm can detect this.</p>`],
 ["Description of the Topic",`<p>Think of each vertex as a task and each edge U → V as “U must be done before V”.</p><p><b>Important concepts:</b></p><ul><li><b>Directed acyclic graph (DAG):</b> a directed graph with no cycles; only such graphs have a topological order.</li><li><b>In-degree:</b> the number of edges coming into a vertex, that is, how many prerequisites it still waits for.</li><li><b>Kahn’s algorithm:</b> repeatedly removes vertices with in-degree 0, using a queue.</li><li><b>DFS method:</b> runs depth-first search and lists the vertices in reverse order of finishing.</li></ul>${tCx(["Time O(V + E)","Space O(V + E)"])}<div class="note">A graph can have more than one valid topological order. Any order that respects every edge is correct.</div>`],
@@ -518,7 +518,7 @@ TH2.toposort=x=>tPage(x,"Topological Sorting","Ordering the tasks of a dependenc
 ["Advantages and Limitations",tLi("Advantages",["Linear time in the size of the graph.","Detects cycles automatically.","Simple to implement with a queue."])+tLi("Limitations",["Works only for directed acyclic graphs.","The order is not unique, so extra rules are needed if a specific order is wanted.","Gives no information about how long each task takes."])],
 ["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Define a DAG and a topological order.","Compute in-degrees and run Kahn’s algorithm by hand.","Detect cycles using the count of processed vertices.","Describe the DFS-based method.","State and justify the O(V + E) complexity."])}`],
 ["Conclusion","<p>Topological sorting turns a set of dependencies into a valid working order. Kahn’s algorithm does this in linear time and also reveals cycles, which makes it a basic tool in scheduling and build systems.</p>"]]);
-
+ 
 TH2.skiplists=x=>tPage(x,"Skip Lists","Layered linked lists with expected O(log n) search, insertion and deletion.",[
 ["Introduction",`<p>A skip list, introduced by William Pugh in 1990, is a sorted linked list with extra “express lanes” on top. It supports searching, insertion and deletion in expected O(log n) time without the rebalancing work needed by balanced trees.</p><p>It uses randomness: each new element is given a random height, and this keeps the structure balanced on average.</p>`],
 ["Description of the Topic",`<p>A skip list stores keys in several levels of linked lists. Level 0 contains every key; each higher level contains a random subset of the level below.</p><p><b>Important concepts:</b></p><ul><li><b>Level 0:</b> a normal sorted linked list holding all keys.</li><li><b>Express lanes:</b> higher levels that skip over many keys at once.</li><li><b>Random height:</b> a new key is promoted to the next level with probability 1/2, like flipping a coin.</li><li><b>Head node:</b> a sentinel at the left of every level where searches start.</li></ul>${tCx(["Expected search / insert / delete = O(log n)"])}<h4>The rules</h4><ul><li><b>Search:</b> start at the top level, move right while the next key is smaller than the target, then drop down one level; repeat.</li><li><b>Insert:</b> find the predecessor at every level, choose a random height and splice the new node in.</li><li><b>Delete:</b> find the predecessors and bypass the node on every level where it appears.</li></ul>`],
@@ -533,13 +533,13 @@ TH2.skiplists=x=>tPage(x,"Skip Lists","Layered linked lists with expected O(log 
             cur = cur.next[level]
     cur = cur.next[0]
     RETURN cur exists AND cur.key == key
-
+ 
 RANDOM_LEVEL():
     level = 0
     WHILE coin flip is heads AND level < MAX:
         level = level + 1
     RETURN level
-
+ 
 INSERT(key):
     Find update[level] = last node before key on each level
     h = RANDOM_LEVEL()
@@ -552,7 +552,7 @@ INSERT(key):
 ["Advantages and Limitations",tLi("Advantages",["Simple to implement compared with balanced trees.","No rotations or rebalancing.","Easy to make thread-safe because updates are local."])+tLi("Limitations",["Complexity is only expected, not guaranteed.","Extra pointers use more memory.","Poorer cache performance than arrays."])],
 ["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Describe the level structure of a skip list.","Search, insert into and delete from a skip list by hand.","Explain how random heights keep the list balanced.","Justify the expected O(log n) running time.","Compare skip lists with balanced search trees."])}`],
 ["Conclusion","<p>Skip lists replace complicated balancing rules with simple randomness. They give fast expected searching, insertion and deletion in a structure that is easy to code, at the price of extra pointers and probabilistic guarantees.</p>"]]);
-
+ 
 TH2.boyermoore=x=>tPage(x,"Boyer–Moore Pattern Matching","Comparing from right to left and skipping alignments with the bad-character rule.",[
 ["Introduction",`<p>Pattern matching asks where a short pattern occurs inside a longer text. The Boyer–Moore algorithm searches by comparing the pattern from its right end and, after a mismatch, shifts the pattern by more than one position.</p><p>Because many alignments are never examined, it is often much faster than the naive method, and it tends to get faster as the pattern gets longer.</p>`],
 ["Description of the Topic",`<p>Let the text have length n and the pattern length m. The pattern is slid along the text; at each alignment the characters are compared from right to left.</p><p><b>Important concepts:</b></p><ul><li><b>Right-to-left comparison:</b> a mismatch near the right end rules out the alignment immediately.</li><li><b>Last-occurrence table:</b> last[c] stores the final index of character c in the pattern, or −1 if c is absent.</li><li><b>Bad-character rule:</b> on a mismatch, shift the pattern so that the mismatched text character lines up with its last occurrence in the pattern.</li><li><b>Good-suffix rule:</b> a second shift rule based on the part of the pattern already matched. The lab uses only the bad-character rule.</li></ul>${tCx(["shift = max(1, j − last[text character])"])}<p>Here j is the pattern index where the mismatch happened.</p>`],
@@ -583,7 +583,7 @@ Shift 5:              A B C D   all match</pre><p>Only three alignments were tri
 ["Advantages and Limitations",tLi("Advantages",["Often examines only a fraction of the characters of the text.","Gets faster as the pattern becomes longer.","Needs only a small preprocessing table."])+tLi("Limitations",["Bad-character rule alone has an O(nm) worst case.","Less effective for very small alphabets such as DNA, where shifts are short.","Preprocessing is wasted for very short texts."])],
 ["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Explain why comparing from the right helps.","Build the last-occurrence table for a pattern.","Apply the bad-character shift by hand.","Find all occurrences, including overlapping ones.","State the best, typical and worst-case running times."])}`],
 ["Conclusion","<p>Boyer–Moore shows that a good pattern-matching algorithm does not need to look at every character. By comparing from the right and using the bad-character rule to skip alignments, it finds all occurrences quickly on typical text.</p>"]]);
-
+ 
 TH2.tsp=x=>tPage(x,"Travelling Salesperson Problem","Finding the cheapest tour that visits every city exactly once.",[
 ["Introduction",`<p>The Travelling Salesperson Problem (TSP) asks: given a set of cities and the cost of travelling between each pair, what is the cheapest round trip that visits every city exactly once and returns to the start?</p><p>In graph terms it is the search for a minimum-cost Hamiltonian cycle. TSP is a classic hard problem: no algorithm is known that solves every instance quickly, so it is used to study the limits of efficient computation.</p>`],
 ["Description of the Topic",`<p>Cities are vertices and travel costs are edge weights.</p><p><b>Important concepts:</b></p><ul><li><b>Tour:</b> a closed route that visits every city once.</li><li><b>Hamiltonian cycle:</b> a cycle through every vertex exactly once.</li><li><b>Brute force:</b> fix the start city and try every order of the remaining n − 1 cities, giving (n − 1)! tours.</li><li><b>Held–Karp dynamic programming:</b> stores the best cost of reaching each subset of cities ending at each city and reuses these answers.</li></ul>${tCx(["Brute force: (n − 1)! tours","DP[S][j] = min over i in S−{j} of DP[S−{j}][i] + cost[i][j]"])}`],
@@ -598,7 +598,7 @@ TH2.tsp=x=>tPage(x,"Travelling Salesperson Problem","Finding the cheapest tour t
         IF c < best:
             best = c, tour = p
     RETURN best, tour
-
+ 
 HELD_KARP(cost, n):
     DP[{j}][j] = cost[0][j] for every city j
     FOR each subset S of size 2 .. n-1:
@@ -620,3 +620,4 @@ addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
+ 
