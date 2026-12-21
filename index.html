@@ -220,9 +220,9 @@ const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,"&amp;").replace(/</g
 const list=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
 const tbl=c=>"<table><tr><th>Item</th><th>Complexity</th></tr>"+c.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>").join("")+"</table>";
 $("#brand").textContent="📓 "+ME.name.split(" ")[0]+"’s DAA Notebook";
-$("#nav").innerHTML='<a href="#home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">Lab ${x.lab.n} · ${x.t.split(" ")[0]}</a>`).join("");
+$("#nav").innerHTML='<a href="#home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">${x.t}</a>`).join("");
 function cards(items,suf){return'<div class="grid">'+items.map(x=>`<a class="card" href="#${x.id}${suf}"><div class="ic">${x.ic}</div><h3>${x.t}</h3><p>${x.b}</p></a>`).join("")+"</div>"}
-function pageTabs(x,on){return`<div class="tabs"><a href="#${x.id}" class="${on=="t"?"on":""}">Theory</a>${x.lab?`<a href="#${x.id}-lab" class="${on=="l"?"on":""}">Lab ${x.lab.n}</a>`:""}</div>`}
+function pageTabs(x,on){return`<div class="tabs"><a href="#${x.id}" class="${on=="t"?"on":""}">Theory</a>${x.lab?`<a href="#${x.id}-lab" class="${on=="l"?"on":""}">Lab</a>`:""}</div>`}
 function home(){return`<div class="tag">Student learning portfolio</div><h1>Design &amp; Analysis of Algorithms</h1>
 <p class="lead">A notebook of seven algorithm topics: how each one works, what it costs, and a C++ lab with runnable test cases.</p>
 <div class="card"><dl><dt>Student</dt><dd>${ME.name}</dd><dt>University seat no.</dt><dd>${ME.usn}</dd><dt>Roll no.</dt><dd>${ME.roll}</dd><dt>Course teacher</dt><dd>${ME.teacher}</dd><dt>University</dt><dd>${ME.uni}</dd><dt>Department</dt><dd>${ME.dept}</dd></dl></div>
@@ -504,6 +504,11 @@ int main() {
     cout << 0 << endl;
     return 0;
 }`}};
+E.master.cmp=[["Feature","Master’s Theorem","Recursion tree","Substitution method","Akra–Bazzi"],[["Idea","Plug a, b and f(n) into three cases","Expand every level and add the costs","Guess a bound, prove it by induction","Integral formula for unequal splits"],["Speed","Fastest, a few seconds","Moderate","Slow","Slow"],["Works for","T(n) = aT(n/b) + f(n) with equal subproblems","Almost any recurrence","Any recurrence you can guess","Subproblems of different sizes"],["Result","Θ bound directly","A good guess of the bound","A rigorous proof","Θ bound"],["Limitation","Gaps between the cases; no unequal splits","Informal unless checked","Needs a good guess","Heavier mathematics"]]];
+const pw=q=>Math.abs(q-Math.round(q))<1e-9?(Math.round(q)==0?"1":Math.round(q)==1?"n":"n^"+Math.round(q)):"n^"+q.toFixed(3);
+const ms=(a,b,d)=>{const p=Math.log(a)/Math.log(b),e=1e-9;if(d<p-e)return[p,1,"Θ("+pw(p)+")"];if(Math.abs(d-p)<e){const w=pw(p);return[p,2,"Θ("+(w=="1"?"":w+" ")+"log n)"]}return[p,3,"Θ("+pw(d)+")"]};
+const MT=()=>{const R=[["Binary search",1,2,0],["Merge sort",2,2,1],["Three half-size subproblems",3,2,1],["Heavy outside work",2,2,2],["Balanced at n²",4,2,2],["One subproblem, linear work",1,2,1]];return "<p>Each test gives T(n) = aT(n/b) + n^d and the answer the theorem should produce.</p>"+tb2(["Test","Recurrence","p = log_b a","Case","Expected"],R.map(r=>{const s=ms(r[1],r[2],r[3]);return[r[0],(r[1]==1?"":r[1])+"T(n/"+r[2]+") + "+pw(r[3]),s[0].toFixed(3),s[1],s[2]]}))+'<h3>Try your own</h3><div class="btns">a <input id="ma" type="number" value="2" style="width:70px;padding:6px"> b <input id="mb" type="number" value="2" style="width:70px;padding:6px"> f(n) = n^ <input id="md" type="number" value="1" step="any" style="width:70px;padding:6px"> <button class="run" id="mr">▶ Run</button></div><div class="term" id="mo">Press Run to apply the theorem.</div>'};
+function wireM(){$("#mr").onclick=()=>{const a=+$("#ma").value,b=+$("#mb").value,d=+$("#md").value,o=$("#mo");if(!(a>=1&&b>1&&d>=0)){o.textContent="Need a ≥ 1, b > 1 and d ≥ 0.";return}const s=ms(a,b,d);o.textContent="T(n) = "+a+"T(n/"+b+") + n^"+d+"\np = log_b(a) = "+s[0].toFixed(3)+"\nCase "+s[1]+"\nT(n) = "+s[2]}}
 const PN=k=>parseFloat(k)*(/K$/i.test(k)?1000:1);
 function xy(xs,xl,xt,yt,S){const W=520,H=290,l=58,r=16,t=26,b=46,x0=Math.min(...xs),x1=Math.max(...xs),all=S.flatMap(q=>q.ys.filter(v=>v!=null)),my=Math.max(...all,all.length?1e-9:1);const X=x=>l+(x-x0)/((x1-x0)||1)*(W-l-r),Y=y=>H-b-y/my*(H-b-t),f=v=>v>=1e5?v.toExponential(1):+v.toPrecision(3);let s='';for(let k=0;k<=4;k++){const v=my*k/4,y=Y(v);s+=`<line x1="${l}" y1="${y}" x2="${W-r}" y2="${y}" class="g"/><text x="${l-6}" y="${y}" text-anchor="end">${f(v)}</text>`}xs.forEach((x,i)=>s+=`<text x="${X(x)}" y="${H-b+16}" text-anchor="middle">${xl[i]}</text>`);s+=`<line x1="${l}" y1="${t}" x2="${l}" y2="${H-b}" class="a"/><line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" class="a"/><text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">${xt}</text><text x="12" y="${H/2}" text-anchor="middle" transform="rotate(-90 12 ${H/2})">${yt}</text>`;S.forEach((q,j)=>{const p=xs.map((x,i)=>q.ys[i]==null?null:[X(x),Y(q.ys[i])]).filter(Boolean);s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${q.c}" stroke-width="2.5"/>`+p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" style="fill:${q.c};stroke:none"/>`).join('');if(S.length>1)s+=`<text x="${l+10+j*170}" y="12" text-anchor="start" style="fill:${q.c}">&#9632; ${q.n}</text>`});return `<svg class="xy" viewBox="0 0 ${W} ${H}">${s}</svg>`}
 const fct=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
@@ -512,7 +517,7 @@ const COL=["var(--ac)","var(--ac2)","#8b5cf6"];
 const TG=(id,b)=>{const xs=b[0].map(PN);return "<h3>Growth of the running time (theory)</h3>"+xy(xs,b[0],b[2],"operations (relative)",FN[id].map((q,i)=>({n:q[0],c:COL[i],ys:xs.map(q[1])})))+'<p class="cap">Theoretical curves, not measured times.</p>'};
 function wirePerf(){const ins=[...document.querySelectorAll(".pf")],bx=$("#pb"),xs=ins.map(i=>PN(i.dataset.l)),xl=ins.map(i=>i.dataset.l);const draw=()=>{bx.innerHTML=xy(xs,xl,"input size","time (ms)",[{n:"measured",c:"var(--ac)",ys:ins.map(i=>i.value===""?null:+i.value)}])};ins.forEach(i=>i.oninput=draw);draw()}
 function wirePerfOld(){const ins=[...document.querySelectorAll(".pf")],bx=$("#pb");const draw=()=>{const v=ins.map(i=>+i.value||0),m=Math.max(...v,1e-9);bx.innerHTML=ins.map((i,k)=>`<div style="height:${v[k]/m*100}%"><span>${i.dataset.l}</span></div>`).join("")};ins.forEach(i=>i.oninput=draw);draw()}
-function lab(x){const l=x.lab,e=E[x.id],p=P[x.id],b=e.bars,s=l.tests[1]||l.tests[0],w=BW[x.id];return pageTabs(x,"l")+`<div class="tag">Lab ${l.n}</div><h1>${x.t}</h1><p class="lead">${e.in}</p>
+function lab(x){const l=x.lab,e=E[x.id],p=P[x.id],b=e.bars,s=l.tests[1]||l.tests[0],w=BW[x.id];return pageTabs(x,"l")+`<div class="tag">Lab</div><h1>${x.t}</h1><p class="lead">${e.in}</p>
 <h2>01. Problem definition</h2><div class="card"><dl><dt>Input</dt><dd>${e.io[0]}</dd><dt>Output</dt><dd>${e.io[1]}</dd><dt>Objective</dt><dd>${l.g}</dd></dl></div>
 <h2>02. Algorithm / pseudocode</h2><pre>${esc(PS[x.id])}</pre>${D[x.id]()}
 <h2>03. Program implementation</h2><p>Plain C++ with only &lt;iostream&gt; for input and output. No vector, queue, string, swap, max or other library helpers.</p><pre>${esc(p.code)}</pre>${list(p.why)}
@@ -532,7 +537,7 @@ function theory(x){const h=x.th,e=E[x.id]||{};return pageTabs(x,"t")+`<div class
 <h2>01. Introduction</h2><p>${h.i}</p><div class="formula">${esc(h.f)}</div>
 <h2>02. Description</h2>${list(h.p)}
 <h2>03. Algorithm / pseudocode</h2><pre>${esc(PS[x.id])}</pre>
-<h2>04. Test cases</h2>${x.lab?tb2(["Case","Input","Expected output"],x.lab.tests.map(t=>[t[0],esc(t[1]).replace(/\n/g," ⏎ "),esc(t[2]).replace(/\n/g," ⏎ ")])):"<p>Not applicable: this topic is a method of analysis, not a program.</p>"}
+<h2>04. Test cases</h2>${x.lab?tb2(["Case","Input","Expected output"],x.lab.tests.map(t=>[t[0],esc(t[1]).replace(/\n/g," ⏎ "),esc(t[2]).replace(/\n/g," ⏎ ")])):MT()}
 <h2>05. Examples</h2>${e.dry?tb2(e.dry[0],e.dry[1]):""}
 <h2>06. Time and space complexity</h2>${tbl(h.c)}
 <h2>07. Comparison with an alternative approach</h2>${e.cmp?tb2(e.cmp[0],e.cmp[1]):"<p>Not applicable for this topic.</p>"}
@@ -543,7 +548,7 @@ function wireLab(x){wirePerf();let i=0;const t=x.lab.tests,term=$("#term");const
 $("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.i;[...$("#tb").children].forEach(c=>c.classList.toggle("on",c==b));show()};
 $("#run").onclick=()=>{term.innerHTML="<b>C:\\DAA&gt; main.exe</b>\n"+esc(t[i][1])+"\n\n<b>Output</b>\n"+esc(t[i][2])+"\n\n<b>Process finished successfully.</b>"}}
 function route(){const r=(location.hash||"#home").slice(1),app=$("#app");let id=r.replace("-lab",""),x=T.find(y=>y.id==id);
-if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x)app.innerHTML=theory(x);else app.innerHTML=home();
+if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x){app.innerHTML=theory(x);if(id=="master")wireM()}else app.innerHTML=home();
 document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));document.title=(x?x.t+" · ":"")+"DAA Notebook";scrollTo(0,0);side.classList.add("shut")}
 addEventListener("hashchange",route);route();
 </script>
