@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Algorithm Notebook · DAA Portfolio</title>
-<meta name="claude:search" content="A multi-page study portfolio for a Design and Analysis of Algorithms course. Seven topics (Master’s Theorem, Strassen, combinatorial generation, topological sorting, skip lists, Boyer–Moore, TSP) each have a theory page and most have a lab page with C++ code and a runnable test-case terminal. Teal and amber notebook look with a hamburger menu and a reflection page; lab pages use a blush pink lab-report layout with ten numbered sections.">
+<meta name="claude:search" content="A multi-page study portfolio for a Design and Analysis of Algorithms course. Seven topics (Master’s Theorem, Strassen, combinatorial generation, topological sorting, skip lists, Boyer–Moore, TSP) each have a theory page and most have a lab page with C++ code and a runnable test-case terminal. Pink and blue notebook look with a sidebar.">
 <style>
-:root{--bg:#f4f1ea;--card:#fffdf8;--tx:#1d2b2a;--mu:#5d6b69;--ac:#0f766e;--ac2:#c2410c;--bd:#ddd6c8;--code:#13201f;--ct:#d7f5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1514;--card:#16211f;--tx:#e6efed;--mu:#93a6a3;--ac:#5eead4;--ac2:#fdba74;--bd:#27403c;--code:#0a1110}}
-:root[data-theme="dark"]{--bg:#0e1514;--card:#16211f;--tx:#e6efed;--mu:#93a6a3;--ac:#5eead4;--ac2:#fdba74;--bd:#27403c;--code:#0a1110}
+:root{--bg:#f3f6ff;--card:#ffffff;--tx:#1c2340;--mu:#5b6385;--ac:#2563eb;--ac2:#db2777;--bd:#d9def2;--code:#141a33;--ct:#dbe7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1226;--card:#181c3a;--tx:#e8ebff;--mu:#9aa3cf;--ac:#7aa2ff;--ac2:#ff7ab8;--bd:#2c3266;--code:#0b0e20}}
+:root[data-theme="dark"]{--bg:#0f1226;--card:#181c3a;--tx:#e8ebff;--mu:#9aa3cf;--ac:#7aa2ff;--ac2:#ff7ab8;--bd:#2c3266;--code:#0b0e20}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,"Times New Roman",serif}
@@ -18,7 +18,7 @@ aside small{color:var(--mu);display:block;margin-bottom:18px}
 aside h6{margin:16px 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 aside a{display:block;padding:6px 10px;border-radius:8px;color:var(--tx);text-decoration:none;font-size:14px}
 aside a:hover,aside a.on{background:var(--ac);color:var(--bg)}
-main{margin:0 auto;max-width:900px;padding:calc(76px + env(safe-area-inset-top,0px)) 32px 70px}
+main{margin-left:250px;max-width:900px;padding:36px 32px 70px}
 h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
 h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}
 h2{color:var(--ac);margin-top:1.6em;font-size:22px}
@@ -41,81 +41,24 @@ pre{background:var(--code);color:var(--ct);padding:16px;border-radius:12px;overf
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;font-family:system-ui,sans-serif}
 button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--card);color:var(--ac);cursor:pointer}
 button.on,button.run{background:var(--ac);color:var(--bg)}
-.term{background:#0b0f0e;color:#b8f3d8;border-radius:12px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;min-height:90px}
-.term b{color:#fbbf24;font-weight:600}
+.term{background:#0c1024;color:#bfe0ff;border-radius:12px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;min-height:90px}
+.term b{color:#ff8fc4;font-weight:600}
 ul{padding-left:20px}li{margin:3px 0}
 .dg{width:100%;max-width:560px;display:block;margin:12px auto}.dg circle,.dg rect{fill:var(--card);stroke:var(--ac);stroke-width:2}.dg text{fill:var(--tx);font:600 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.dg line{stroke:var(--mu);stroke-width:1.5;opacity:.6}.dg line.t{stroke:var(--ac2);stroke-width:3;opacity:1}.dg .hl{fill:var(--ac);stroke:var(--ac)}.dg .hl+text{fill:var(--bg)}
 .bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin:14px 0 34px}.bars div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;position:relative}.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font:12px system-ui,sans-serif;color:var(--mu)}.cap{text-align:center;color:var(--mu);font-size:14px;margin:0}
-@media(max-width:820px){main{padding:calc(70px + env(safe-area-inset-top,0px)) 16px 60px}}
- 
-body.lab{--bg:#fdf3f6;--card:#fffafb;--tx:#6b3a52;--mu:#9a6a82;--ac:#8b3a62;--ac2:#d4668f;--bd:#f2d2de;--code:#2a2230;--ct:#f6e9ef;--tbg:#ffffff;--tg:#3d5a45;--to:#8a4a68;--tin:#3a2a33}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.lab{--bg:#1c1118;--card:#27181f;--tx:#f3dce6;--mu:#c79bb0;--ac:#f4a3c2;--ac2:#f48fb1;--bd:#4a2a3a;--code:#150c12;--ct:#f6e9ef;--tbg:#150c12;--tg:#9de0b8;--to:#f4a3c2;--tin:#f3dce6}}
-:root[data-theme="dark"] body.lab{--bg:#1c1118;--card:#27181f;--tx:#f3dce6;--mu:#c79bb0;--ac:#f4a3c2;--ac2:#f48fb1;--bd:#4a2a3a;--code:#150c12;--ct:#f6e9ef;--tbg:#150c12;--tg:#9de0b8;--to:#f4a3c2;--tin:#f3dce6}
-body.lab{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body.lab aside a:hover,body.lab aside a.on,body.lab .tabs a.on{background:var(--ac);color:var(--card)}
-.lhero{padding:6px 0 4px}.lhero h1{color:var(--ac);font-family:system-ui,sans-serif;margin:.15em 0 .1em}
-.lsec{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 26px 24px;margin:22px 0;box-shadow:0 2px 10px rgba(212,102,143,.07)}
-.lsec h2{margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--bd);color:var(--ac);font:700 22px system-ui,sans-serif}
-.lsec h3{color:var(--ac);font:700 16px system-ui,sans-serif;margin:20px 0 8px}
-.lsec p{margin:.6em 0}.lbl{font-weight:700;color:var(--ac);margin:14px 0 2px}
-.tcx{font:600 17px ui-monospace,Menlo,monospace;background:var(--bg);border-left:4px solid var(--ac2);padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0}
-.win{border-radius:14px;overflow:hidden;background:var(--code);margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.win .wh{display:flex;align-items:center;gap:7px;padding:10px 14px;color:#cdb8c4;font:13px system-ui,sans-serif;background:rgba(255,255,255,.07)}
-.win .wh i{width:11px;height:11px;border-radius:50%;display:inline-block}.win .wh span{margin-left:8px}
-.win pre{margin:0;border-radius:0;max-height:620px;overflow:auto}
-.lt{background:var(--tbg);border:1px solid var(--bd);border-radius:14px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.06);overflow:hidden}
-.lt .th{padding:10px 18px;font:13px system-ui,sans-serif;color:var(--mu);border-bottom:1px solid var(--bd)}
-.lt pre{margin:0;background:transparent;color:var(--tin);border-radius:0;padding:14px 18px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
-.lt .g{color:var(--tg)}.lt .o{color:var(--to)}
-.stat{font:700 13px system-ui,sans-serif;color:var(--tg);margin:8px 2px}
-.ttabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-.ttabs button{border-radius:99px;border-color:var(--bd);color:var(--ac);background:var(--bg)}
-.ttabs button.on{background:var(--ac);color:var(--card);border-color:var(--ac)}
-.tpanel{border-left:4px solid var(--ac2);padding:4px 0 6px 18px;margin:8px 0}
-.tpanel h3{margin-top:4px}
-pre.io{background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin:4px 0 10px;padding:10px 14px}
-body.lab button.run{background:var(--ac);color:var(--card);border-color:var(--ac)}
-body.lab .bars div{background:var(--ac2)}
-body.lab table th{color:var(--ac)}
-.done{text-align:center;font:700 20px system-ui,sans-serif;color:var(--ac);background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:18px 0}
-.lfoot{text-align:center;color:var(--mu);font:12px/1.9 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 0}
-.lfoot b{display:block;color:var(--ac);letter-spacing:.08em}
- 
-#bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--card);border-bottom:1px solid var(--bd);font-family:system-ui,sans-serif}
-#bar a{color:var(--ac);font:700 17px Georgia,serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#burger,#closeMenu{font-size:20px;line-height:1;padding:7px 12px;border-radius:10px}
-#closeMenu{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px}
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:25}
-body.nav-open #scrim{opacity:1;pointer-events:auto}
-aside{width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:30;border-right:1px solid var(--bd)}
-aside.open{transform:none;visibility:visible;box-shadow:6px 0 24px rgba(0,0,0,.22)}
-aside .logo{padding-right:46px}
-.rhero{text-align:center;padding:10px 0 6px}.rhero h1{color:var(--ac);font-family:system-ui,sans-serif;margin:.2em 0}.rhero h4{margin:.4em 0;color:var(--ac);font:700 17px system-ui,sans-serif}.rhero p{margin:.3em 0;color:var(--mu)}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.rcard{border:1px solid var(--bd);border-radius:14px;padding:16px 18px;background:var(--card)}.rcard h3{margin:0 0 6px;font-size:15px}.rcard p{margin:0}
-.take{border-left:5px solid var(--ac2);border-radius:6px 0 0 6px;padding:8px 0 8px 18px;margin:18px 0 4px}
-.lsec ul{margin:.4em 0}
- 
-.ptree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
-.ptree .col{display:flex;flex-direction:column;align-items:center;gap:6px}
-.nb{border:2px solid var(--ac2);background:var(--bg);border-radius:10px;padding:6px 12px;font:600 14px ui-monospace,Menlo,monospace;text-align:center;color:var(--tx)}
-.nb.hl{background:var(--ac);color:var(--card);border-color:var(--ac)}
-.ar{color:var(--ac2);text-align:center;font-size:18px;line-height:1.1}
-.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0}
-.flow .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.lsec h4{margin:16px 0 6px;color:var(--ac);font:700 15px system-ui,sans-serif}
-.note{background:var(--bg);border-left:4px solid var(--ac2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0}
+.xy{width:100%;max-width:600px;display:block;margin:12px auto}.xy .g{stroke:var(--bd);stroke-width:1}.xy .a{stroke:var(--mu);stroke-width:1.5}.xy text{fill:var(--mu);font:11px system-ui,sans-serif}
+h1{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}h2:nth-of-type(even){color:var(--ac2)}.grid a.card:nth-child(odd){border-top:4px solid var(--ac)}.grid a.card:nth-child(even){border-top:4px solid var(--ac2)}tr:nth-child(even) td{background:rgba(219,39,119,.06)}aside .logo{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:none}
+@media(max-width:820px){aside{position:static;width:auto;border:0;border-bottom:1px solid var(--bd);padding-top:calc(14px + env(safe-area-inset-top,0px))}aside.shut .nav{display:none}.menu{display:inline-block;margin:6px 0}main{margin:0;padding:24px 16px 60px}}
 </style>
 </head>
 <body>
-<header id="bar"><button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="side">☰</button><a href="#home" id="bartitle"></a></header>
-<div id="scrim"></div>
-<aside id="side"><button id="closeMenu" aria-label="Close menu">✕</button><div class="logo" id="brand"></div><small>Design &amp; Analysis of Algorithms</small><div class="nav" id="nav"></div></aside>
+<aside id="side"><div class="logo" id="brand"></div><small>Design &amp; Analysis of Algorithms</small>
+<button class="menu" onclick="side.classList.toggle('shut')">☰ Menu</button><div class="nav" id="nav"></div></aside>
 <main id="app"></main>
 <script>
 /* ===== EDIT YOUR PERSONAL DETAILS HERE ===== */
-const ME={name:"N.B.Varun",usn:"01FE25BCS101",roll:"438",teacher:"Prof. Sahana Dodamani",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026"};
+const ME={name:"N.B.Varun",usn:"01FE25BCS272",roll:"438",teacher:"Prof. Sahana Dodamani",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026"};
 /* ============================================ */
 const T=[
 {id:"master",ic:"📐",t:"Master’s Theorem",b:"Solve divide-and-conquer recurrences in three cases.",
@@ -273,207 +216,30 @@ dry:[["Tour","Cost"],[["0 1 2 3 0","10 + 35 + 30 + 20 = 95"],["0 1 3 2 0","10 + 
 cmp:[["Feature","Brute force","Held–Karp DP"],[["Time","O(n!)","O(n²·2ⁿ)"],["Space","O(n)","O(n·2ⁿ)"],["Exact answer","Yes","Yes"],["Practical size","About 10 cities","About 20 cities"]]],
 bars:[["3","4","5","6","7","8"],[3,5,10,25,55,95],"cities (tours = (n−1)!)"],
 conc:"Brute force found the optimal tour of cost 80 and showed how quickly the number of tours grows."}};
- 
-/* ===== LAB-REPORT DATA (PDF layout) ===== */
-T.find(x=>x.id=="skiplists").lab.tests.push(["Boundary: single key","1\n42\nsearch 42","Level 0: 42\nFound 42"]);
-T.find(x=>x.id=="tsp").lab.tests.push(["Boundary: two cities","2\n0 5\n5 0","Minimum cost: 10\nBest tour: 0 1 0"]);
-E.strassen.io=["Two square matrices of equal dimensions (n, then two n × n matrices).","The resulting product matrix C = A × B."];
-E.strassen.dry=[["Product","Calculation","Result"],[["P1","5 × 13","65"],["P2","7 × 5","35"],["P3","1 × -2","-2"],["P4","4 × 2","8"],["P5","3 × 8","24"],["P6","2 × 11","22"],["P7","-2 × 15","-30"]]];
-E.strassen.cmp=[["Feature","Conventional","Strassen"],[["Approach","Direct","Divide and Conquer"],["Recursive products","8","7"],["Time","O(n³)","O(n²·⁸⁰⁷)"],["Implementation","Simple","Complex"],["Small matrices","Often faster","More overhead"]]];
-E.strassen.conc="Strassen’s Matrix Multiplication is an efficient Divide and Conquer algorithm that reduces the number of recursive multiplications from eight to seven. Through this practical, we implemented the algorithm using C++, performed test cases and studied its time complexity and performance.";
-const CPP={strassen:"#include <iostream>\n#include <vector>\nusing namespace std;\n\nusing Matrix = vector<vector<long long>>;\n\n// Add two matrices\nMatrix add(Matrix A, Matrix B) {\n    int n = A.size();\n    Matrix C(n, vector<long long>(n, 0));\n    for(int i=0;i<n;i++)\n        for(int j=0;j<n;j++)\n            C[i][j] = A[i][j] + B[i][j];\n    return C;\n}\n\n// Subtract two matrices\nMatrix sub(Matrix A, Matrix B) {\n    int n = A.size();\n    Matrix C(n, vector<long long>(n, 0));\n    for(int i=0;i<n;i++)\n        for(int j=0;j<n;j++)\n            C[i][j] = A[i][j] - B[i][j];\n    return C;\n}\n\n// Strassen recursive function\nMatrix strassen(Matrix A, Matrix B) {\n    int n = A.size();\n    if(n == 1)\n        return {{A[0][0] * B[0][0]}};\n    int k = n/2;\n    Matrix A11(k,vector<long long>(k));\n    Matrix A12=A11, A21=A11, A22=A11;\n    Matrix B11=A11, B12=A11, B21=A11, B22=A11;\n    for(int i=0;i<k;i++)\n        for(int j=0;j<k;j++) {\n            A11[i][j]=A[i][j];\n            A12[i][j]=A[i][j+k];\n            A21[i][j]=A[i+k][j];\n            A22[i][j]=A[i+k][j+k];\n            B11[i][j]=B[i][j];\n            B12[i][j]=B[i][j+k];\n            B21[i][j]=B[i+k][j];\n            B22[i][j]=B[i+k][j+k];\n        }\n    // Seven recursive products\n    Matrix P1=strassen(add(A11,A22),add(B11,B22));\n    Matrix P2=strassen(add(A21,A22),B11);\n    Matrix P3=strassen(A11,sub(B12,B22));\n    Matrix P4=strassen(A22,sub(B21,B11));\n    Matrix P5=strassen(add(A11,A12),B22);\n    Matrix P6=strassen(sub(A21,A11),add(B11,B12));\n    Matrix P7=strassen(sub(A12,A22),add(B21,B22));\n    Matrix C11=add(sub(add(P1,P4),P5),P7);\n    Matrix C12=add(P3,P5);\n    Matrix C21=add(P2,P4);\n    Matrix C22=add(sub(add(P1,P3),P2),P6);\n    Matrix C(n,vector<long long>(n,0));\n    for(int i=0;i<k;i++)\n        for(int j=0;j<k;j++) {\n            C[i][j]=C11[i][j];\n            C[i][j+k]=C12[i][j];\n            C[i+k][j]=C21[i][j];\n            C[i+k][j+k]=C22[i][j];\n        }\n    return C;\n}\n\nint main() {\n    int n;\n    cout << \"Enter matrix size: \";\n    cin >> n;\n    if(n<=0) {\n        cout << \"Invalid matrix size!\";\n        return 0;\n    }\n    Matrix A(n,vector<long long>(n));\n    Matrix B(n,vector<long long>(n));\n    cout << \"Enter Matrix A:\\n\";\n    for(int i=0;i<n;i++)\n        for(int j=0;j<n;j++)\n            cin >> A[i][j];\n    cout << \"Enter Matrix B:\\n\";\n    for(int i=0;i<n;i++)\n        for(int j=0;j<n;j++)\n            cin >> B[i][j];\n    int size=1;\n    while(size<n) size*=2;\n    Matrix X(size,vector<long long>(size,0));\n    Matrix Y(size,vector<long long>(size,0));\n    for(int i=0;i<n;i++)\n        for(int j=0;j<n;j++) {\n            X[i][j]=A[i][j];\n            Y[i][j]=B[i][j];\n        }\n    Matrix result=strassen(X,Y);\n    cout << \"\\nProduct Matrix:\\n\";\n    for(int i=0;i<n;i++) {\n        for(int j=0;j<n;j++)\n            cout << result[i][j] << \"\\t\";\n        cout << endl;\n    }\n    return 0;\n}\n",combinatorics:"#include <iostream>\n#include <vector>\nusing namespace std;\n\n// Generate all permutations by swap-and-restore backtracking\nvoid gen(vector<int>& a, int i, int n) {\n    if (i == n) { for (int x : a) cout << x << \" \"; cout << endl; return; }\n    for (int k = i; k < n; k++) {\n        swap(a[i], a[k]);      // choose\n        gen(a, i + 1, n);\n        swap(a[i], a[k]);      // backtrack\n    }\n}\n\nint main() {\n    int n;\n    cout << \"Enter number of elements: \";\n    cin >> n;\n    if (n <= 0) {\n        cout << \"Invalid input!\";\n        return 0;\n    }\n    vector<int> a(n);\n    cout << \"Enter elements:\\n\";\n    for (int i = 0; i < n; i++) cin >> a[i];\n    cout << \"\\nAll Permutations:\\n\";\n    gen(a, 0, n);\n    return 0;\n}\n",toposort:"#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nint main() {\n    int V, E;\n    cout << \"Enter number of vertices and edges: \";\n    cin >> V >> E;\n    if (V <= 0 || E < 0) {\n        cout << \"Invalid input!\";\n        return 0;\n    }\n    vector<vector<int>> adj(V);\n    cout << \"Enter edges (u v):\\n\";\n    for (int i = 0; i < E; i++) {\n        int u, v;\n        cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    cout << endl;\n\n    // Kahn's algorithm\n    vector<int> indeg(V, 0), order;\n    for (int u = 0; u < V; u++) for (int v : adj[u]) indeg[v]++;\n    queue<int> q;\n    for (int i = 0; i < V; i++) if (indeg[i] == 0) q.push(i);\n    while (!q.empty()) {\n        int u = q.front(); q.pop(); order.push_back(u);\n        for (int v : adj[u]) if (--indeg[v] == 0) q.push(v);\n    }\n    if ((int)order.size() != V) cout << \"Cycle detected!\";\n    else {\n        cout << \"Topological Order:\";\n        for (int x : order) cout << \" \" << x;\n    }\n    cout << endl;\n    return 0;\n}\n",skiplists:"#include <iostream>\n#include <vector>\n#include <string>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nconst int MAX = 4;                       // highest level index\n\nstruct Node {\n    int key;\n    vector<Node*> next;\n    Node(int k, int lv) : key(k), next(lv + 1, nullptr) {}\n};\n\nclass SkipList {\n    Node* head;\n    int level;                           // highest level currently in use\n\n    int randomLevel() { int l = 0; while (rand() % 2 && l < MAX) l++; return l; }\n\npublic:\n    SkipList() : head(new Node(-1, MAX)), level(0) { srand(time(0)); }\n\n    ~SkipList() {\n        Node* cur = head;\n        while (cur) { Node* nx = cur->next[0]; delete cur; cur = nx; }\n    }\n\n    void insert(int key) {\n        vector<Node*> update(MAX + 1, head);\n        Node* cur = head;\n        for (int lv = level; lv >= 0; lv--) {\n            while (cur->next[lv] && cur->next[lv]->key < key)\n                cur = cur->next[lv];\n            update[lv] = cur;\n        }\n        int lv = randomLevel();\n        if (lv > level) level = lv;\n        Node* n = new Node(key, lv);\n        for (int i = 0; i <= lv; i++) {\n            n->next[i] = update[i]->next[i];\n            update[i]->next[i] = n;\n        }\n    }\n\n    bool search(int key) {\n        Node* cur = head;\n        for (int lv = level; lv >= 0; lv--)\n            while (cur->next[lv] && cur->next[lv]->key < key)\n                cur = cur->next[lv];\n        cur = cur->next[0];\n        return cur && cur->key == key;     // search\n    }\n\n    void printBottom() {\n        cout << \"Level 0:\";\n        for (Node* c = head->next[0]; c; c = c->next[0]) cout << \" \" << c->key;\n        cout << endl;\n    }\n};\n\nint main() {\n    int n;\n    cout << \"Enter number of keys: \";\n    cin >> n;\n    if (n <= 0) {\n        cout << \"Invalid input!\";\n        return 0;\n    }\n    SkipList sl;\n    cout << \"Enter keys:\\n\";\n    for (int i = 0; i < n; i++) { int k; cin >> k; sl.insert(k); }\n    string cmd; int key;\n    cout << \"Enter query: \";\n    cin >> cmd >> key;\n    cout << endl;\n    sl.printBottom();\n    if (cmd == \"search\")\n        cout << (sl.search(key) ? \"Found \" + to_string(key)\n                                : to_string(key) + \" not found\") << endl;\n    return 0;\n}\n",boyermoore:"#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string txt, pat;\n    cout << \"Enter text: \";\n    getline(cin, txt);\n    cout << \"Enter pattern: \";\n    getline(cin, pat);\n    int n = txt.size(), m = pat.size();\n    if (m == 0) {\n        cout << \"Invalid input!\";\n        return 0;\n    }\n    cout << endl;\n\n    // Bad-character table: last index of every character in the pattern\n    int last[256];\n    for (int i = 0; i < 256; i++) last[i] = -1;\n    for (int i = 0; i < m; i++) last[(unsigned char)pat[i]] = i;\n\n    int s = 0, count = 0;\n    while (s <= n - m) {\n        int j = m - 1;\n        while (j >= 0 && pat[j] == txt[s + j]) j--;\n        if (j < 0) {\n            cout << \"Pattern found at index \" << s << endl;\n            count++;\n            s += (s + m < n) ? m - last[(unsigned char)txt[s + m]] : 1;\n        }\n        else s += max(1, j - last[(unsigned char)txt[s + j]]);\n    }\n    if (count == 0) cout << \"Pattern not found!\" << endl;\n    cout << \"Total occurrences: \" << count << endl;\n    return 0;\n}\n",tsp:"#include <iostream>\n#include <vector>\n#include <numeric>\n#include <algorithm>\n#include <climits>\nusing namespace std;\n\nint main() {\n    int n;\n    cout << \"Enter number of cities: \";\n    cin >> n;\n    if (n < 2) {\n        cout << \"Invalid input!\";\n        return 0;\n    }\n    vector<vector<int>> cost(n, vector<int>(n));\n    cout << \"Enter cost matrix:\\n\";\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            cin >> cost[i][j];\n    cout << endl;\n\n    // City 0 is fixed as the start; try every order of the others\n    vector<int> p(n - 1); iota(p.begin(), p.end(), 1);\n    int best = INT_MAX; vector<int> tour;\n    do {\n        int c = 0, prev = 0;\n        for (int city : p) { c += cost[prev][city]; prev = city; }\n        c += cost[prev][0];\n        if (c < best) { best = c; tour = p; }\n    } while (next_permutation(p.begin(), p.end()));\n\n    cout << \"Minimum cost: \" << best << endl;\n    cout << \"Best tour: 0\";\n    for (int c : tour) cout << \" \" << c;\n    cout << \" 0\" << endl;\n    return 0;\n}\n"};
-const THIRD=" Through this practical, we implemented the algorithm using C++, performed test cases and studied its time complexity and performance.";
-["combinatorics","toposort","skiplists","boyermoore","tsp"].forEach(k=>E[k].conc+=THIRD);
-const X={
-strassen:{tech:"Divide and Conquer Matrix Multiplication",
- intro:"Strassen’s Matrix Multiplication is a Divide and Conquer algorithm introduced by Volker Strassen in 1969. It multiplies two matrices using seven recursive multiplications instead of eight.",
- tc:"Θ(n²·⁸⁰⁷)",
- pd:"Given two square matrices A and B of size n × n, calculate their product C = A × B using Strassen’s Matrix Multiplication algorithm.",
- obj:"Reduce recursive matrix multiplications using the Divide and Conquer technique.",
- pnote:"The following C++ program implements Strassen’s algorithm. It also supports matrix sizes that are not powers of two by padding the matrices.",
- dryIntro:"Consider the following matrices:<br>A = [1 2; 3 4]<br>B = [5 6; 7 8]",
- res:"C = [19 22; 43 50]",
- plabel:"Matrix Size",pfmt:k=>k+" × "+k,
- tests:[["Boundary Case","Multiplication of two 1 × 1 matrices."],["Normal Case","Multiplication of two 2 × 2 matrices, the same example traced in the dry run."],["Identity Case","Multiplication of a 3 × 3 identity matrix with another 3 × 3 matrix. The size is not a power of two, so the program pads it to 4 × 4 internally."]],
- tr:L=>{const n=+L[0];return "Enter matrix size: "+L[0]+"\nEnter Matrix A:\n"+L.slice(1,1+n).join("\n")+"\nEnter Matrix B:\n"+L.slice(1+n,1+2*n).join("\n")},
- cx:{rec:"T(n) = 7T(n/2) + O(n²)",lead:"Using Master’s Theorem:",pts:["a = 7","b = 2","f(n) = O(n²)"],bw:"Best = Average = Worst = Θ(n²·⁸⁰⁷)",note:"For this implementation, recursion and matrix padding are also considered. Auxiliary space is O(n²)."}},
-combinatorics:{tech:"Backtracking Permutation Generation",
- intro:"Generating combinatorial objects means listing every arrangement or selection of a set. Permutations are produced by backtracking: fix a position, try each remaining element there, recurse and then undo the choice.",
- tc:"Θ(n · n!)",
- pd:"Given a set of n distinct integers, generate and print all possible permutations of the set using backtracking.",
- pnote:"The following C++ program prints every permutation of the input using swap-and-restore backtracking.",
- dryIntro:"Consider the input array [1, 2, 3]:",res:"Result: 3! = 6 permutations printed",
- plabel:"Elements (n)",pfmt:k=>k,
- tests:[["Boundary Case","Permutations of a single element; there is exactly one."],["Normal Case","All permutations of three distinct elements, 3! = 6 lines."],["Descending Pair","Two elements given in descending order; both arrangements are printed."]],
- tr:L=>"Enter number of elements: "+L[0]+"\nEnter elements:\n"+L[1],
- cx:{rec:"T(k) = k · T(k − 1) + O(1), with n! leaves each printed in O(n)",lead:"Master’s Theorem does not apply because the problem shrinks by 1, not by a constant factor:",pts:["Level i of the recursion tree has n!/(n − i)! nodes","The n! leaves each print one permutation in O(n)"],bw:"Best = Average = Worst = Θ(n · n!)",note:"The recursion depth is n, so auxiliary space is O(n)."}},
-toposort:{tech:"Kahn’s Topological Sorting",
- intro:"Topological sorting orders the vertices of a directed acyclic graph so that for every edge u → v, u appears before v. Kahn’s algorithm repeatedly removes vertices with in-degree zero using a queue.",
- tc:"Θ(V + E)",
- pd:"Given a directed graph with V vertices and E edges, print a topological ordering of its vertices, or report that the graph contains a cycle.",
- pnote:"The following C++ program implements Kahn’s algorithm and reports a cycle when one exists.",
- dryIntro:"Consider the graph with edges 0 → 1, 0 → 2, 1 → 3 and 2 → 3:",res:"Topological Order: 0 1 2 3",
- plabel:"Vertices (V)",pfmt:k=>k,
- tests:[["Normal Case","A diamond-shaped graph 0 → 1, 0 → 2, 1 → 3, 2 → 3 with a valid ordering."],["Boundary Case","A graph with one vertex and no edges."],["Cycle Case","The edges 0 → 1 → 2 → 0 form a cycle, so no topological order exists."]],
- tr:L=>"Enter number of vertices and edges: "+L[0]+"\nEnter edges (u v):"+(L.length>1?"\n"+L.slice(1).join("\n"):""),
- cx:{rec:"T(V, E) = O(V + E)",lead:"There is no recurrence; the work splits into two passes:",pts:["In-degree computation: one pass over every edge, O(V + E)","Queue processing: each vertex is queued and popped once and each edge is relaxed once, O(V + E)"],bw:"Best = Average = Worst = Θ(V + E)",note:"The adjacency lists need O(V + E) space; the queue and in-degree array need O(V)."}},
-skiplists:{tech:"Skip List Insertion and Search",
- intro:"A skip list, introduced by William Pugh in 1990, keeps sorted keys in several linked-list levels. Level 0 holds every key and higher levels hold random subsets that act as express lanes.",
- tc:"O(log n) expected per operation",
- pd:"Given a set of integer keys, insert them into a skip list and then search the list for a given key.",
- pnote:"The following C++ program builds a skip list with random node heights and then searches it. Only level 0 is printed, because it is always sorted and keeps the output deterministic.",
- dryIntro:"Consider the skip list 5, 10, 15, 20, 25, 30 and the search key 25:",res:"Result: 25 found",
- plabel:"Keys (n)",pfmt:k=>k,
- tests:[["Search Present","Six keys are inserted and a key that exists is searched."],["Search Absent","Five keys are inserted and a key that is not in the list is searched."],["Boundary Case","A skip list holding a single key."]],
- tr:L=>"Enter number of keys: "+L[0]+"\nEnter keys:\n"+L[1]+"\nEnter query: "+L[2],
- cx:{rec:"Expected number of levels = O(log n)",lead:"Every node is promoted to the next level with probability 1/2, so:",pts:["About n/2ᵏ nodes reach level k","A search takes O(1) expected steps per level"],bw:"Best = O(1), Average = O(log n) expected, Worst = O(n)",note:"Expected space is O(n), since each node has two pointers on average. The worst case needs all nodes at the same random height, which is extremely unlikely."}},
-boyermoore:{tech:"Boyer–Moore Pattern Matching",
- intro:"The Boyer–Moore algorithm searches for a pattern in a text by comparing from the right end of the pattern. After a mismatch, the bad-character rule lets it shift the pattern by more than one position.",
- tc:"O(n/m) best case, O(nm) worst case",
- pd:"Given a text and a pattern, find every position at which the pattern occurs in the text using the Boyer–Moore bad-character heuristic.",
- pnote:"The following C++ program implements the bad-character rule and reports every occurrence, including overlapping ones.",
- dryIntro:"Consider the text ABCAAABCD and the pattern ABCD:",res:"Result: pattern found at index 5",
- plabel:"Text Length",pfmt:k=>k,
- tests:[["Pattern Present","The pattern ABCD occurs once in the text ABCAAABCD."],["Pattern Longer Than Text","The pattern is longer than the text, so no alignment is possible."],["Overlapping Matches","The pattern AA occurs at four overlapping positions in AAAAA."]],
- tr:L=>"Enter text: "+L[0]+"\nEnter pattern: "+L[1],
- cx:{rec:"Preprocessing = O(m + 256), Search = O(n/m) to O(nm)",lead:"The cost depends on how far each mismatch lets the pattern shift:",pts:["Best: every comparison fails on the last character and the shift is m, giving O(n/m)","Worst for the bad-character rule alone: repeated shifts of 1, giving O(nm)"],bw:"Best = O(n/m), Average = Sublinear, Worst = O(nm)",note:"The last-occurrence table has 256 entries, so auxiliary space is O(m + 256)."}},
-tsp:{tech:"Brute Force Travelling Salesperson",
- intro:"The Travelling Salesperson Problem asks for the cheapest round trip that visits every city exactly once and returns to the start. This lab solves it exactly by trying every order of the cities.",
- tc:"Θ(n!)",
- pd:"Given n cities and the cost of travelling between every pair, find the cheapest tour that visits each city exactly once and returns to the starting city.",
- pnote:"The following C++ program fixes city 0 as the start and tries every ordering of the other cities with next_permutation.",
- dryIntro:"Consider four cities 0, 1, 2, 3 with the cost matrix of Test 1:",res:"Minimum cost = 80, best tour 0 → 1 → 3 → 2 → 0",
- plabel:"Cities (n)",pfmt:k=>k,
- tests:[["Four Cities","The classic four-city instance with an optimal tour of cost 80."],["Three Cities","A small triangle of three cities."],["Boundary Case","Two cities, the smallest valid instance; the tour goes there and back."]],
- tr:L=>"Enter number of cities: "+L[0]+"\nEnter cost matrix:\n"+L.slice(1).join("\n"),
- cx:{rec:"T(n) = (n − 1)! × O(n)",lead:"There is no divide step; every permutation of the other n − 1 cities is examined:",pts:["(n − 1)! orderings are generated by next_permutation","Each tour cost takes O(n) to add up"],bw:"Best = Average = Worst = Θ(n!)",note:"Only the permutation vector and the best tour are stored, so auxiliary space is O(n)."}}
-};
 const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const list=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
 const tbl=c=>"<table><tr><th>Item</th><th>Complexity</th></tr>"+c.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>").join("")+"</table>";
-$("#brand").textContent="📓 "+ME.name.split(" ")[0]+"’s DAA Notebook";$("#bartitle").textContent=$("#brand").textContent;
-$("#nav").innerHTML='<a href="#home" data-r="home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">Lab ${x.lab.n} · ${x.t.split(" ")[0]}</a>`).join("")+'<h6>Reflection</h6><a href="#reflection" data-r="reflection">My Learning Reflection</a>';
+$("#brand").textContent="📓 "+ME.name.split(" ")[0]+"’s DAA Notebook";
+$("#nav").innerHTML='<a href="#home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">Lab ${x.lab.n} · ${x.t.split(" ")[0]}</a>`).join("");
 function cards(items,suf){return'<div class="grid">'+items.map(x=>`<a class="card" href="#${x.id}${suf}"><div class="ic">${x.ic}</div><h3>${x.t}</h3><p>${x.b}</p></a>`).join("")+"</div>"}
 function pageTabs(x,on){return`<div class="tabs"><a href="#${x.id}" class="${on=="t"?"on":""}">Theory</a>${x.lab?`<a href="#${x.id}-lab" class="${on=="l"?"on":""}">Lab ${x.lab.n}</a>`:""}</div>`}
 function home(){return`<div class="tag">Student learning portfolio</div><h1>Design &amp; Analysis of Algorithms</h1>
 <p class="lead">A notebook of seven algorithm topics: how each one works, what it costs, and a C++ lab with runnable test cases.</p>
 <div class="card"><dl><dt>Student</dt><dd>${ME.name}</dd><dt>University seat no.</dt><dd>${ME.usn}</dd><dt>Roll no.</dt><dd>${ME.roll}</dd><dt>Course teacher</dt><dd>${ME.teacher}</dd><dt>University</dt><dd>${ME.uni}</dd><dt>Department</dt><dd>${ME.dept}</dd></dl></div>
-<h2>Topics</h2>${cards(T,"")}<h2>Reflection</h2><div class="grid"><a class="card" href="#reflection"><div class="ic">🪞</div><h3>My Learning Reflection</h3><p>What I learned, skills developed, challenges and my takeaway.</p></a></div><h2>About</h2><p>Each topic has a theory page (idea, steps, worked example, complexity, applications) and, for six of them, a lab page laid out as a ten-section lab report: introduction, problem definition, the full C++ program, dry run, test cases with a terminal, sample executions, complexity analysis, performance observation, comparison and conclusion.</p>`}
-function theory(x){if(typeof TH2!="undefined"&&TH2[x.id])return TH2[x.id](x);const h=x.th;return pageTabs(x,"t")+`<div class="tag">Theory</div><h1>${x.t}</h1><p class="lead">${h.i}</p><div class="formula">${esc(h.f)}</div><h2>How it works</h2>${list(h.p)}<h2>Complexity</h2>${tbl(h.c)}<h2>Applications</h2><p>${h.a}</p>`}
-function txHTML(x,i,run){const t=x.lab.tests[i],f=X[x.id],L=t[1].split("\n");
-return '<span class="g">C:\\DAA&gt; main.exe</span>\n'+esc(f.tr(L))+'\n\n<span class="o">'+esc(t[2])+'</span>'+'\n\n<span class="g">Process finished successfully.</span>'}
-function lab(x){const l=x.lab,e=E[x.id],f=X[x.id],b=e.bars,m=Math.max(...b[1]),c=f.cx,T3=l.tests;
-const sec=(n,t,h)=>`<section class="lsec"><h2>${n}. ${t}</h2>${h}</section>`;
-const win=`<div class="win"><div class="wh"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>main.cpp | Visual Studio Code</span></div><pre>${esc(CPP[x.id])}</pre></div>`;
-const samples=T3.map((t,i)=>`<div class="lt"><div class="th">Sample Execution 0${i+1}</div><pre>${txHTML(x,i)}</pre></div>`).join("");
-return pageTabs(x,"l")+`<div class="lhero"><div class="tag">DAA Self Learning • Lab ${l.n}</div><h1>${x.t}</h1><p class="lead">Implementation of ${f.tech} using C++ with practical execution and performance analysis.</p></div>`
-+sec("01","Introduction",`<p>${f.intro}</p><p>${e.in}</p><div class="tcx">Time Complexity = ${f.tc}</div><p>The purpose of this practical is to implement the algorithm using C++ and study its execution and efficiency.</p><h3>Picture of the idea</h3>${D[x.id]()}`)
-+sec("02","Problem Definition",`<p>${f.pd}</p><div class="lbl">Input:</div><p>${e.io[0]}</p><div class="lbl">Output:</div><p>${e.io[1]}</p><div class="lbl">Objective:</div><p>${f.obj?f.obj+" ":""}${l.g}</p>`)
-+sec("03","C++ Program",`<p>${f.pnote}</p>${win}<h3>How the code works</h3>${list(e.why)}`)
-+sec("04","Dry Run / Execution Trace",`<p>${f.dryIntro}</p>${tb2(e.dry[0],e.dry[1])}<p><b>${f.res}</b></p>`)
-+sec("05","Test Cases",`<p>Select a test case and click the Run Program button to display its sample input and output in a PC-style terminal.</p><div class="ttabs" id="tb">${T3.map((t,i)=>`<button data-i="${i}" class="${i?"":"on"}">Test ${i+1}</button>`).join("")}</div><div class="tpanel" id="tpanel"></div><div class="lt"><div class="th">Windows Terminal — C++ Execution</div><pre id="tterm"></pre></div><div class="stat" id="tstat"></div>`)
-+sec("06","Sample Input and Output",`<p>The following terminal panels show the expected appearance of the ${T3.length==3?"three":T3.length} sample executions.</p>${samples}`)
-+sec("07","Time Complexity Analysis",`<div class="tcx">${c.rec}</div><p>${c.lead}</p>${list(c.pts)}<div class="tcx">${c.bw}</div><p>${l.x}</p><p>${c.note}</p>`)
-+sec("08","Performance Observation",`<p>Run the program for increasing input sizes and record the actual execution times on your computer.</p><table><tr><th>${f.plabel}</th><th>Measured Time</th></tr>${b[0].map(k=>`<tr><td>${f.pfmt(k)}</td><td>Record actual time</td></tr>`).join("")}</table><p>Illustrative performance growth:</p><div class="bars">${b[0].map((k,i)=>`<div style="height:${b[1][i]/m*100}%"><span>${k}</span></div>`).join("")}</div><p class="cap">x-axis: ${b[2]}. Illustrative growth only, not measured execution-time data.</p>`)
-+sec("09","Comparison with Alternative Approach",tb2(e.cmp[0],e.cmp[1]))
-+sec("10","Conclusion",`<p>${e.conc}</p>`)
-+`<div class="done">Practical Completed Successfully ♡</div><div class="lfoot"><b>DAA Self Learning Portfolio</b>${x.t} – Lab ${l.n}<br>Designed with ♡ in Blush Pink</div>`}
-function wireLab(x){const t=x.lab.tests,f=X[x.id],panel=$("#tpanel"),term=$("#tterm"),st=$("#tstat");let i=0;
-function paint(){panel.innerHTML=`<h3>Test ${i+1} – ${f.tests[i][0]}</h3><p>${f.tests[i][1]}</p><div class="lbl">Input</div><pre class="io">${esc(t[i][1])}</pre><div class="lbl">Expected Output</div><pre class="io">${esc(t[i][2])}</pre><div class="btns"><button class="run" id="run">▶ Run Program</button></div>`;
-term.innerHTML='<span class="g">● Ready to execute program.</span>\n\nSelect a test case and click Run Program.';st.textContent="● Waiting for execution";
-$("#run").onclick=()=>{term.innerHTML=txHTML(x,i);st.textContent="● Execution complete"}}
-$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.i;[...$("#tb").children].forEach(c=>c.classList.toggle("on",c==b));paint()};paint()}
-function reflection(){const L=[["Master’s Theorem","I learned how to solve recurrence relations and analyze the time complexity of divide-and-conquer algorithms."],["Strassen’s Matrix Multiplication","I understood how recursive techniques can reduce the number of matrix multiplications."],["Combinatorial Generation","I learned how to generate permutations and combinations using recursion and backtracking."],["Topological Sorting","I understood how graph vertices can be arranged based on dependencies using a directed acyclic graph."],["Skip Lists","I learned how multi-level linked lists support efficient searching, insertion and deletion."],["Boyer–Moore Algorithm","I understood how pattern matching can be improved using character-based shifting techniques."],["Travelling Salesperson Problem","I learned how optimization problems can be approached by comparing different possible routes and their costs."]];
-const S=["Improved logical and analytical thinking.","Better understanding of algorithm design techniques.","Ability to analyze time and space complexity.","Improved C++ programming and debugging skills.","Understanding of recursion, backtracking and graph algorithms.","Ability to convert theoretical problems into practical solutions."];
-const sec=(t,h)=>`<section class="lsec"><h2>${t}</h2>${h}</section>`;
-return `<div class="rhero"><div class="tag">Design and Analysis of Algorithms</div><h1>My Learning Reflection</h1><h4>Reflecting on My DAA Learning Journey</h4><p>Understanding algorithms through concepts and practical implementation</p></div>`
-+sec("1. Introduction","<p>Studying Design and Analysis of Algorithms has helped me understand how computational problems can be solved using systematic and efficient approaches. Throughout this course, I learned different algorithmic techniques, data structures and problem-solving methods.</p><p>The practical implementations helped me connect theoretical concepts with real programming applications and improved my logical thinking.</p>")
-+sec("2. What I Learned",`<div class="rgrid">${L.map(c=>`<div class="rcard"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")}</div>`)
-+sec("3. Skills Developed",list(S))
-+sec("4. Challenges Faced","<p>Initially, understanding recursive algorithms and tracing their execution was challenging. Analyzing different cases of time complexity and implementing algorithms correctly also required practice.</p><p>I overcame these difficulties by studying examples, performing dry runs, debugging my programs and practicing the algorithms step by step.</p>")
-+sec("5. Practical Learning Experience","<p>Implementing algorithms in C++ gave me a better understanding of how they work internally. Performing dry runs and testing programs with different inputs helped me identify errors and understand the behavior of each algorithm.</p><p>Working on the RoboPath project helped me connect DFS, recursion and backtracking with an interactive maze-navigation application. It made the concepts easier to understand through visualization.</p>")
-+sec("6. Overall Reflection","<p>Overall, this course has improved my problem-solving ability and given me a stronger foundation in algorithm design and analysis. I learned that selecting an appropriate algorithm is important for solving problems efficiently.</p><p>The combination of theoretical learning, coding exercises and project implementation made the learning experience meaningful. I look forward to applying these concepts in future programming projects and more complex problem-solving tasks.</p><div class=\"take\"><b>My takeaway:</b> Learning algorithms is not just about writing code; it is about understanding a problem, choosing the right approach and developing an efficient solution.</div>")
-+`<p class="cap">${ME.uni} · DAA Learning Portfolio</p>`}
-const TH2={combinatorics:x=>{
-const sec=(t,h)=>`<section class="lsec"><h2>${t}</h2>${h}</section>`;
-const nb=(t,c)=>`<div class="nb${c?" "+c:""}">${t}</div>`,ar='<div class="ar">↓</div>';
-const chips=a=>`<div class="chips">${a.map(t=>nb(t)).join("")}</div>`;
-const ex=(t,d,lines)=>`<div class="rcard" style="margin:12px 0"><h3>${t}</h3><p>${d}</p><pre class="io">${esc(lines)}</pre></div>`;
-const pseudo=`GENERATE(position):
-    IF position == required_length:
-        PRINT current_solution
-        RETURN
-    FOR each available candidate:
-        IF candidate is valid:
-            Add candidate to solution
-            GENERATE(position + 1)
-            Remove candidate        // Backtracking`;
-const win=`<div class="win"><div class="wh"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>pseudocode</span></div><pre>${esc(pseudo)}</pre></div>`;
-const tree=`<div class="flow">${nb("Start: {A, B, C}","hl")}${ar}</div><div class="ptree">${[["A first","ABC","ACB"],["B first","BAC","BCA"],["C first","CAB","CBA"]].map(c=>`<div class="col">${nb(c[0],"hl")}${ar}${nb(c[1])}${nb(c[2])}</div>`).join("")}</div>`;
-const flow=`<div class="flow">${nb("Start","hl")}${ar}${nb("Choose an element")}${ar}${nb("Check validity")}${ar}<div class="row">${nb("Valid → Continue")}${nb("Invalid → Backtrack")}</div>${ar}${nb("Generate next solution","hl")}</div>`;
-return pageTabs(x,"t")
-+`<div class="lhero"><div class="tag">DAA Self Learning Portfolio</div><h1>Generating Combinatorial Problems</h1><p class="lead">Exploring permutations, combinations, subsets and systematic generation of possible solutions.</p></div>`
-+sec("1. Introduction",`<p>Combinatorial generation is a technique used in Design and Analysis of Algorithms to generate all possible arrangements or selections of objects according to specific rules.</p><p>It deals with mathematical structures such as permutations, combinations, subsets and sequences. These techniques are useful when a problem involves exploring different possibilities to find a valid or optimal solution.</p><p>The key idea is to be systematic: every possible object must be produced exactly once, with nothing missed and nothing repeated. Once all candidates can be listed reliably, a program can check each one against the rules of the problem and keep the best.</p>`)
-+sec("2. Description of the Topic",`<p>Combinatorial generation systematically constructs possible solutions from a given set of elements.</p><p><b>Important concepts:</b></p><ul><li><b>Permutation:</b> Arrangement of elements where order matters.</li><li><b>Combination:</b> Selection of elements where order does not matter.</li><li><b>Subset:</b> A selection of zero or more elements from a set.</li><li><b>Backtracking:</b> Builds a partial solution and goes back when a choice cannot produce a valid solution.</li></ul><div class="tcx">Permutations = n!</div><div class="tcx">Combinations = n! / (k!(n-k)!)</div><div class="tcx">Number of subsets = 2ⁿ</div><h4>Why these counts?</h4><ul><li><b>n!</b> – the first position can be filled in n ways, the second in n − 1 ways, the third in n − 2 ways, and so on, giving n × (n − 1) × … × 1.</li><li><b>n! / (k!(n − k)!)</b> – choosing k items in order gives n!/(n − k)! sequences, but every group of k items appears k! times in different orders, so we divide by k!.</li><li><b>2ⁿ</b> – each of the n elements is either in the subset or out of it, which is 2 choices per element.</li></ul><div class="note">The three counts are linked: adding C(n,k) over every k from 0 to n gives exactly 2ⁿ, because every subset has some size k.</div>`)
-+sec("3. Visual Representation – Permutations",`<p>Consider the set {A, B, C}. We can generate different arrangements by changing the order of elements.</p>${tree}<p>There are 3! = 6 possible permutations.</p><p>Reading the picture: the first letter is fixed in three different ways (A, B or C). For each choice the remaining two letters can be ordered in 2! = 2 ways, so the total is 3 × 2 = 6.</p>`)
-+sec("4. Visual Representation – Combinations",`<p>Choose 2 elements from the set {1, 2, 3, 4}. The order of selection does not matter.</p>${chips(["{1,2}","{1,3}","{1,4}","{2,3}","{2,4}","{3,4}"])}<p>Number of combinations = C(4,2) = 6.</p><p>Notice that {1,2} and {2,1} are the same combination, so only one of them is listed. This is why there are fewer combinations (6) than ordered pairs (4 × 3 = 12): each pair has been counted twice.</p>`)
-+sec("5. Worked Examples",`<h3>Example 1: Generate Permutations</h3>`+ex("Find all permutations of {A, B, C}.","Count first, then list.","Number of elements = 3\nTotal permutations = 3!\n= 3 × 2 × 1\n= 6\n\nAnswers:\nABC, ACB, BAC,\nBCA, CAB, CBA")
-+`<h3>Example 2: Generate Combinations</h3>`+ex("Select 2 students from a group of 4 students.","Order does not matter, so use the combination formula.","n = 4\nk = 2\nC(4,2) = 4! / (2! × 2!)\n= 24 / 4\n= 6\n\nPossible selections:\n{1,2}, {1,3}, {1,4},\n{2,3}, {2,4}, {3,4}")
-+`<h3>Example 3: Generate Subsets</h3>`+ex("Find all subsets of {a, b}.","Each element is either left out (0) or included (1).","Number of elements = 2\nTotal subsets = 2² = 4\n\nSubsets:\n{}\n{a}\n{b}\n{a,b}")
-+tb2(["a","b","Subset"],[["0","0","{}"],["1","0","{a}"],["0","1","{b}"],["1","1","{a,b}"]])+`<p>Every row of this table is one choice of in/out for each element, so there are 2 × 2 = 4 rows.</p>`)
-+sec("6. Backtracking Technique",`<p>Backtracking is a systematic search technique used to generate possible solutions. It builds a solution step by step and removes choices that cannot lead to a valid result.</p>${flow}<p>Think of exploring a maze: at every junction you take a path, and when you reach a dead end you return to the last junction and try a different path. In the same way, the algorithm adds one element at a time. When the partial solution is complete it is reported; when it cannot be completed it is abandoned, and the last choice is undone so the next one can be tried.</p><div class="note">When generating plain permutations every choice is valid, so nothing is cut off; the undo step is still needed so the next branch starts from the right state. In constrained problems such as placing queens on a board, invalid partial solutions are discarded early, which saves a great deal of work.</div>`)
-+sec("7. Algorithm / Pseudocode",`<p>General combinatorial generation using backtracking:</p>${win}<p>The algorithm explores possible choices recursively and undoes each choice before trying another.</p><h4>Trace for {A, B, C}</h4><ul><li>GENERATE(0) adds A, then GENERATE(1) adds B, then GENERATE(2) adds C.</li><li>GENERATE(3) sees position == required_length and prints ABC.</li><li>C is removed; no other candidate is left at that position, so B is removed too.</li><li>Back at position 1, the next candidate C is added, then B, and ACB is printed.</li><li>This continues until A is removed; then B and finally C are tried as the first letter, giving BAC, BCA, CAB and CBA.</li></ul>`)
-+sec("8. Time Complexity Analysis",tb2(["Object","Number generated","Typical generation time"],[["Permutations","n!","Θ(n × n!)"],["k-Combinations","C(n,k)","Θ(k × C(n,k))"],["Subsets","2ⁿ","Θ(n × 2ⁿ)"]])+`<p>These output-sensitive bounds assume that each generated object is explicitly written or copied. The actual running time depends on the representation and generation method.</p><p>The extra factor (n or k) in each bound is the cost of writing out one object: a permutation of n items takes n steps to print, a k-combination takes k steps, and a subset can take up to n steps.</p>`)
-+sec("9. Applications",list(["Generating possible schedules and timetables.","Creating test cases in software testing.","Solving puzzles and arrangement problems.","Generating passwords and combinations.","Finding possible routes in graph problems.","Resource allocation and optimisation."]))
-+sec("10. Advantages and Limitations",`<h3>Advantages</h3>${list(["Systematically explores possible solutions.","Useful for solving arrangement and selection problems.","Backtracking can eliminate invalid partial solutions."])}<h3>Limitations</h3>${list(["Number of possible solutions can grow rapidly.","Some problems require exponential or factorial time.","Large search spaces require significant computation."])}<p>For example, 10 items already have 10! = 3,628,800 permutations, and 20 items have more than 2 × 10¹⁸, which is why these methods are practical only for small inputs or when pruning removes most branches.</p>`)
-+sec("11. Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Understand permutations and combinations.","Calculate the number of possible subsets.","Generate arrangements systematically.","Understand how backtracking works.","Analyse the complexity of combinatorial generation."])}`)
-+sec("12. Conclusion","<p>Combinatorial generation is an important concept in algorithm design. It helps in systematically producing possible arrangements, selections and solutions. Techniques such as permutations, combinations and backtracking are widely used in computational problem-solving and optimisation.</p>")
-+`<div class="lfoot"><b>DAA Self Learning Portfolio</b>Generating Combinatorial Problems<br>Blush Pink Edition</div>`}};
- 
-/* ===== THEORY PAGES IN PDF LAYOUT (all topics) ===== */
-const tN=(t,c)=>`<div class="nb${c?" "+c:""}">${t}</div>`,tA='<div class="ar">↓</div>';
-const tEx=(t,d,l)=>`<div class="rcard" style="margin:12px 0"><h3>${t}</h3><p>${d}</p><pre class="io">${esc(l)}</pre></div>`;
-const tWin=(t,c)=>`<div class="win"><div class="wh"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>${t}</span></div><pre>${esc(c)}</pre></div>`;
-const tCx=a=>a.map(t=>`<div class="tcx">${t}</div>`).join("");
-const tChips=a=>`<div class="chips">${a.map(t=>tN(t)).join("")}</div>`;
-const tPage=(x,title,lead,S)=>pageTabs(x,"t")+`<div class="lhero"><div class="tag">DAA Self Learning Portfolio</div><h1>${title}</h1><p class="lead">${lead}</p></div>`+S.map((q,i)=>`<section class="lsec"><h2>${i+1}. ${q[0]}</h2>${q[1]}</section>`).join("")+`<div class="lfoot"><b>DAA Self Learning Portfolio</b>${title}<br>Blush Pink Edition</div>`;
-const tLi=(h,a)=>`<h3>${h}</h3>${list(a)}`;
- 
-TH2.master=x=>tPage(x,"Master’s Theorem","Solving divide-and-conquer recurrences quickly and systematically.",[
-["Introduction",`<p>The Master’s Theorem is a tool in Design and Analysis of Algorithms for finding the running time of recursive algorithms whose cost can be written as T(n) = aT(n/b) + f(n).</p><p>It gives the asymptotic answer directly, without expanding the recurrence by hand. It is used mainly for divide-and-conquer algorithms that split a problem into equal-sized subproblems, solve them recursively and then combine the results.</p><p>Knowing the running time before writing the code helps us compare algorithms and avoid designs that are too slow.</p>`],
-["Description of the Topic",`<p>A divide-and-conquer algorithm divides the problem, solves the subproblems recursively and combines their answers. The recurrence T(n) = aT(n/b) + f(n) records this cost.</p><p><b>Important concepts:</b></p><ul><li><b>a:</b> the number of recursive subproblems (a ≥ 1).</li><li><b>b:</b> the factor by which the input shrinks (b &gt; 1), so each subproblem has size n/b.</li><li><b>f(n):</b> the work done outside the recursive calls, such as dividing and combining.</li><li><b>p = log<sub>b</sub>(a):</b> the critical exponent; n<sup>p</sup> is roughly the number of leaves of the recursion tree.</li></ul>${tCx(["T(n) = aT(n/b) + f(n)","p = log_b(a), then compare f(n) with n^p"])}<h4>The three cases</h4><ul><li><b>Case 1:</b> f(n) = O(n<sup>p−ε</sup>) for some ε &gt; 0 → T(n) = Θ(n<sup>p</sup>). The recursion dominates.</li><li><b>Case 2:</b> f(n) = Θ(n<sup>p</sup> · log<sup>k</sup> n) with k ≥ 0 → T(n) = Θ(n<sup>p</sup> · log<sup>k+1</sup> n). The work is balanced.</li><li><b>Case 3:</b> f(n) = Ω(n<sup>p+ε</sup>) for some ε &gt; 0 and a·f(n/b) ≤ c·f(n) for some c &lt; 1 (the regularity condition) → T(n) = Θ(f(n)). The outside work dominates.</li></ul>`],
-["Visual Representation – Recursion Tree",`<p>Consider T(n) = 2T(n/2) + n. Each level of the tree splits every problem into two halves.</p>${tb2(["Level","Number of nodes","Size of each node","Work per level"],[["0","1","n","n"],["1","2","n/2","n"],["2","4","n/4","n"],["…","…","…","…"],["log₂ n","n","1","n"]])}<p>Every level costs n and there are about log₂ n + 1 levels, so T(n) = Θ(n log n).</p><p>The theorem is a shortcut for this picture: when the top level costs most, Case 3 applies; when the bottom (leaf) level costs most, Case 1; when all levels cost about the same, Case 2.</p>`],
-["Visual Representation – Choosing the Case",`<div class="flow">${tN("Find a, b and f(n)","hl")}${tA}${tN("Compute p = log_b(a)")}${tA}${tN("Compare f(n) with n^p")}${tA}<div class="row">${tN("f smaller → Case 1: Θ(n^p)")}${tN("f equal → Case 2: Θ(n^p log^(k+1) n)")}${tN("f larger → Case 3: Θ(f(n))")}</div></div><p>“Smaller” and “larger” mean polynomially smaller or larger, that is, by a factor of n<sup>ε</sup> for some ε &gt; 0.</p>`],
-["Worked Examples",`<h3>Example 1: Binary search</h3>${tEx("T(n) = T(n/2) + 1","Here a = 1, b = 2 and f(n) = 1.","p = log₂ 1 = 0\nf(n) = 1 = Θ(n⁰)  →  Case 2 (k = 0)\nT(n) = Θ(log n)")}<h3>Example 2: Merge sort</h3>${tEx("T(n) = 2T(n/2) + n","Here a = 2, b = 2 and f(n) = n.","p = log₂ 2 = 1\nf(n) = Θ(n¹)  →  Case 2 (k = 0)\nT(n) = Θ(n log n)")}<h3>Example 3: More subproblems than the work</h3>${tEx("T(n) = 3T(n/2) + n","Here a = 3, b = 2 and f(n) = n.","p = log₂ 3 ≈ 1.585\nf(n) = n = O(n^(1.585 − ε))  →  Case 1\nT(n) = Θ(n^1.585)")}<h3>Example 4: Heavy outside work</h3>${tEx("T(n) = 2T(n/2) + n²","Here a = 2, b = 2 and f(n) = n².","p = 1\nf(n) = n² = Ω(n^(1 + 1))\nRegularity: 2·(n/2)² = n²/2 ≤ ½ · n²  ✓\nCase 3  →  T(n) = Θ(n²)")}<h3>Example 5: Strassen’s algorithm</h3>${tEx("T(n) = 7T(n/2) + n²","Seven half-size products plus O(n²) additions.","p = log₂ 7 ≈ 2.807\nf(n) = n² = O(n^(2.807 − ε))  →  Case 1\nT(n) = Θ(n^2.807)")}`],
-["When the Theorem Does Not Apply",`<p>The Master’s Theorem fits only recurrences of the exact form aT(n/b) + f(n). It cannot be used when:</p><ul><li>The subproblems have different sizes, for example T(n) = T(n/3) + T(2n/3) + n.</li><li>The problem shrinks by subtraction instead of division, for example T(n) = T(n − 1) + n.</li><li>f(n) lies between the cases without a polynomial gap, for example f(n) = n / log n when a = b = 2.</li><li>Case 3 is attempted but the regularity condition fails.</li></ul><div class="note">In these situations use the recursion-tree method, the substitution method (guess and prove by induction) or the more general Akra–Bazzi method.</div>`],
-["Algorithm / Pseudocode",`<p>Procedure for applying the theorem:</p>${tWin("pseudocode",`SOLVE(a, b, f):
+<h2>Topics</h2>${cards(T,"")}<h2>About</h2><p>Each topic has a theory page (idea, steps, worked example, complexity, applications) and, for six of them, a lab page with the core C++ code, a goal, complexity and a test-case terminal.</p>`}
+function theory0(x){const h=x.th;return pageTabs(x,"t")+`<div class="tag">Theory</div><h1>${x.t}</h1><p class="lead">${h.i}</p><div class="formula">${esc(h.f)}</div><h2>How it works</h2>${list(h.p)}<h2>Complexity</h2>${tbl(h.c)}<h2>Applications</h2><p>${h.a}</p>`}
+E.master={dry:[["Recurrence","a","b","f(n)","Case","Result"],[["T(n) = T(n/2) + 1","1","2","1","2","Θ(log n)"],["T(n) = 2T(n/2) + n","2","2","n","2","Θ(n log n)"],["T(n) = 3T(n/2) + n","3","2","n","1","Θ(n^1.585)"],["T(n) = 2T(n/2) + n²","2","2","n²","3","Θ(n²)"]]]};
+E.tsp.dry[1].splice(4,2,E.tsp.dry[1][5],E.tsp.dry[1][4]);
+const BW={strassen:["Θ(n^2.807)","Θ(n^2.807)","Θ(n^2.807)","O(n²) for the padded matrices and recursion temporaries."],combinatorics:["Θ(n · n!)","Θ(n · n!)","Θ(n · n!)","O(n): the array plus recursion depth n."],toposort:["O(V²)","O(V²)","O(V²)","O(V²) for the adjacency matrix, O(V) for queue and in-degrees. With adjacency lists the time is O(V + E)."],skiplists:["O(1)","O(log n) expected","O(n)","O(n) expected: each node has on average two forward pointers."],boyermoore:["O(n/m)","Sublinear in practice","O(nm)","O(256) for the last-occurrence table, plus the input arrays."],tsp:["Θ(n!)","Θ(n!)","Θ(n!)","O(n): the tour arrays and recursion depth."]};
+const PS={master:`MASTER(a, b, f(n)):
     p = log_b(a)
-    IF f(n) = O(n^(p - e)) for some e > 0:
-        RETURN Theta(n^p)                    // Case 1
-    IF f(n) = Theta(n^p * log^k n), k >= 0:
-        RETURN Theta(n^p * log^(k+1) n)      // Case 2
-    IF f(n) = Omega(n^(p + e)) AND a*f(n/b) <= c*f(n) for some c < 1:
-        RETURN Theta(f(n))                   // Case 3
-    OTHERWISE:
-        The Master's Theorem does not apply`)}<p>The three conditions are checked by comparing f(n) with n<sup>p</sup>; at most one of them can hold for a given recurrence.</p>`],
-["Time Complexity Analysis",`${tb2(["Case","Condition","Result"],[["Case 1","f(n) = O(n^(p−ε))","Θ(n^p)"],["Case 2","f(n) = Θ(n^p · log^k n)","Θ(n^p · log^(k+1) n)"],["Case 3","f(n) = Ω(n^(p+ε)) plus regularity","Θ(f(n))"]])}${tb2(["Recurrence","Algorithm","Solution"],[["T(n) = T(n/2) + 1","Binary search","Θ(log n)"],["T(n) = 2T(n/2) + n","Merge sort","Θ(n log n)"],["T(n) = 3T(n/2) + n","Karatsuba multiplication","Θ(n^1.585)"],["T(n) = 7T(n/2) + n²","Strassen","Θ(n^2.807)"],["T(n) = 8T(n/2) + n²","Plain recursive matrix multiplication","Θ(n³)"]])}<p>Applying the theorem itself takes constant time: only a, b and f(n) need to be read off the recurrence.</p>`],
-["Applications",list(["Analysing merge sort, binary search and the best case of quick sort.","Analysing Strassen’s matrix multiplication and Karatsuba’s integer multiplication.","Comparing different divide-and-conquer designs before implementing them.","Analysing closest-pair and other geometric divide-and-conquer algorithms.","Estimating whether an algorithm will scale to large inputs."])],
-["Advantages and Limitations",tLi("Advantages",["Gives the answer in a few steps without expanding the recurrence.","Works for a very large family of divide-and-conquer algorithms.","Shows clearly which part of the algorithm (leaves or combine step) dominates the cost."])+tLi("Limitations",["Applies only to recurrences of the form aT(n/b) + f(n) with equal subproblem sizes.","Leaves gaps between the cases where it gives no answer.","Case 3 needs the regularity condition to be checked."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Write the recurrence of a divide-and-conquer algorithm.","Identify a, b and f(n) and compute p = log_b(a).","Decide which of the three cases applies.","Solve recurrences such as binary search, merge sort and Strassen’s algorithm.","Recognise when the theorem cannot be used."])}`],
-["Conclusion","<p>The Master’s Theorem is a quick and reliable way to analyse divide-and-conquer algorithms. By comparing the outside work f(n) with n<sup>p</sup>, we can read off the running time directly. Together with the recursion-tree and substitution methods, it is a core tool for algorithm analysis.</p>"]]);
- 
-TH2.strassen=x=>tPage(x,"Strassen’s Matrix Multiplication","Seven recursive multiplications instead of eight, and what that does to the running time.",[
-["Introduction",`<p>Strassen’s algorithm, introduced by Volker Strassen in 1969, multiplies two n × n matrices faster than the usual method. It is a divide-and-conquer algorithm that splits each matrix into four quadrants and computes only seven recursive products instead of the usual eight.</p><p>The saving is paid for with a few extra additions and subtractions of matrices, which are cheap compared with multiplication. Repeated at every level of the recursion, saving one multiplication lowers the exponent in the running time from 3 to about 2.807.</p>`],
-["Description of the Topic",`<p>Split A, B and the result C into four equal quadrants. The ordinary method needs eight half-size multiplications to build C; Strassen’s method needs seven.</p><p><b>Important concepts:</b></p><ul><li><b>Quadrants:</b> A11, A12, A21, A22 (and similarly for B and C), each of size n/2 × n/2.</li><li><b>Seven products:</b> P1 to P7, each formed from sums or differences of quadrants.</li><li><b>Combination:</b> the four quadrants of C are rebuilt from P1 to P7 using only additions and subtractions.</li><li><b>Padding:</b> if n is not a power of two, the matrices are padded with zeros up to the next power of two.</li></ul>${tCx(["T(n) = 7T(n/2) + O(n²) = Θ(n^2.807)"])}${tb2(["Product","Formula"],[["P1","(A11 + A22)(B11 + B22)"],["P2","(A21 + A22) B11"],["P3","A11 (B12 − B22)"],["P4","A22 (B21 − B11)"],["P5","(A11 + A12) B22"],["P6","(A21 − A11)(B11 + B12)"],["P7","(A12 − A22)(B21 + B22)"]])}`],
-["Visual Representation – Splitting the Matrices",`<p>Each matrix is cut into four quadrants and the seven products are computed from them.</p>${D.strassen()}<p>The first block of the picture shows A and B as four quadrants each; the row of seven highlighted boxes below it is P1 to P7, from which C11, C12, C21 and C22 are built.</p>`],
-["Visual Representation – Rebuilding the Result",`<p>The four quadrants of C are obtained from the seven products:</p>${tb2(["Quadrant of C","Formula"],[["C11","P1 + P4 − P5 + P7"],["C12","P3 + P5"],["C21","P2 + P4"],["C22","P1 − P2 + P3 + P6"]])}<div class="flow">${tN("A, B (n × n)","hl")}${tA}${tN("Split into quadrants")}${tA}${tN("Compute P1 … P7 recursively")}${tA}${tN("Combine into C11, C12, C21, C22","hl")}</div>`],
-["Worked Examples",`<h3>Example 1: A 2 × 2 multiplication</h3>${tEx("A = [1 2; 3 4], B = [5 6; 7 8]","Each quadrant is a single number: A11 = 1, A12 = 2, A21 = 3, A22 = 4 and B11 = 5, B12 = 6, B21 = 7, B22 = 8.","P1 = (1+4)(5+8) = 65\nP2 = (3+4)(5)   = 35\nP3 = 1(6−8)     = −2\nP4 = 4(7−5)     = 8\nP5 = (1+2)(8)   = 24\nP6 = (3−1)(5+6) = 22\nP7 = (2−4)(7+8) = −30\n\nC11 = 65 + 8 − 24 − 30 = 19\nC12 = −2 + 24          = 22\nC21 = 35 + 8           = 43\nC22 = 65 − 35 − 2 + 22 = 50\n\nC = [19 22; 43 50]")}<h3>Example 2: Counting multiplications</h3>${tEx("Why seven is better than eight","Count the scalar multiplications for a 2 × 2 product.","Ordinary method: 8 multiplications\nStrassen:        7 multiplications\n\nFor a 4 × 4 matrix (two levels of recursion):\n8 × 8 = 64 versus 7 × 7 = 49")}<h3>Example 3: Solving the recurrence</h3>${tEx("T(n) = 7T(n/2) + n²","Use the Master’s Theorem with a = 7, b = 2 and f(n) = n².","p = log₂ 7 ≈ 2.807\nf(n) = n² = O(n^(2.807 − ε))  →  Case 1\nT(n) = Θ(n^2.807)")}`],
-["Padding for Any Size",`<p>The recursion halves the matrix size each time, so it works directly only when n is a power of two. For other sizes the matrices are copied into larger ones filled with zeros, multiplied, and the original n × n part of the answer is read out.</p>${tEx("A 3 × 3 input","Next power of two ≥ 3 is 4.","Pad both matrices to 4 × 4 with zero rows and columns\nMultiply with Strassen\nPrint only the top-left 3 × 3 block")}<p>Padding never changes the answer because the extra rows and columns contribute only zeros to the product.</p>`],
-["Algorithm / Pseudocode",`<p>Recursive Strassen multiplication of two n × n matrices (n a power of two):</p>${tWin("pseudocode",`STRASSEN(A, B):
-    n = size of A
-    IF n == 1:
-        RETURN A[0][0] * B[0][0]
-    Split A and B into quadrants A11..A22, B11..B22
+    if f(n) = O(n^(p-e))       return Theta(n^p)
+    if f(n) = Theta(n^p log^k n)  return Theta(n^p log^(k+1) n)
+    if f(n) = Omega(n^(p+e)) and a*f(n/b) <= c*f(n)
+                               return Theta(f(n))`,
+strassen:`STRASSEN(A, B, n):
+    if n = 1: return A * B
+    split A and B into n/2 x n/2 quadrants
     P1 = STRASSEN(A11 + A22, B11 + B22)
     P2 = STRASSEN(A21 + A22, B11)
     P3 = STRASSEN(A11, B12 - B22)
@@ -481,141 +247,304 @@ TH2.strassen=x=>tPage(x,"Strassen’s Matrix Multiplication","Seven recursive mu
     P5 = STRASSEN(A11 + A12, B22)
     P6 = STRASSEN(A21 - A11, B11 + B12)
     P7 = STRASSEN(A12 - A22, B21 + B22)
-    C11 = P1 + P4 - P5 + P7
-    C12 = P3 + P5
-    C21 = P2 + P4
-    C22 = P1 - P2 + P3 + P6
-    RETURN C assembled from C11, C12, C21, C22`)}<p>The base case is a 1 × 1 matrix, which is multiplied directly.</p>`],
-["Time Complexity Analysis",`${tb2(["Method","Time","Extra space"],[["Conventional","Θ(n³)","O(1)"],["Recursive, eight products","Θ(n³)","O(n²)"],["Strassen","Θ(n^2.807)","O(n²)"]])}<p>Each level does seven recursive calls and O(n²) work for the 18 additions and subtractions of half-size matrices, which gives T(n) = 7T(n/2) + O(n²). Auxiliary space is O(n²) for the temporary quadrants and sums.</p>`],
-["Applications",list(["Large matrix products in scientific computing.","Computer graphics and simulation.","Solving linear systems and related numerical problems.","A starting point for studying faster matrix-multiplication algorithms."])],
-["Advantages and Limitations",tLi("Advantages",["Lower asymptotic running time than the conventional method.","A clear example of how divide and conquer can reduce work.","Reduces the number of multiplications, which matter most for large entries."])+tLi("Limitations",["Larger constant factors and extra additions make it slower for small matrices.","Needs extra memory for temporary matrices and padding.","Can be less numerically stable than the conventional method.","Practical only above a size threshold; libraries switch to the ordinary method for small blocks."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Explain how Strassen reduces eight multiplications to seven.","Compute P1 to P7 and rebuild C for a 2 × 2 example.","Derive and solve the recurrence T(n) = 7T(n/2) + O(n²).","Handle sizes that are not powers of two using padding.","Compare Strassen’s method with the conventional method."])}`],
-["Conclusion","<p>Strassen’s algorithm shows that clever algebra can beat the obvious method. By using seven recursive multiplications instead of eight, it improves the running time to Θ(n<sup>2.807</sup>), although in practice it pays off only for large matrices.</p>"]]);
- 
-TH2.toposort=x=>tPage(x,"Topological Sorting","Ordering the tasks of a dependency graph so that every prerequisite comes first.",[
-["Introduction",`<p>Topological sorting arranges the vertices of a directed acyclic graph (DAG) in a line so that for every edge U → V, vertex U appears before vertex V.</p><p>It is used whenever some tasks depend on others, for example course prerequisites or the order in which files must be compiled. If the dependencies contain a cycle, no valid order exists, and the algorithm can detect this.</p>`],
-["Description of the Topic",`<p>Think of each vertex as a task and each edge U → V as “U must be done before V”.</p><p><b>Important concepts:</b></p><ul><li><b>Directed acyclic graph (DAG):</b> a directed graph with no cycles; only such graphs have a topological order.</li><li><b>In-degree:</b> the number of edges coming into a vertex, that is, how many prerequisites it still waits for.</li><li><b>Kahn’s algorithm:</b> repeatedly removes vertices with in-degree 0, using a queue.</li><li><b>DFS method:</b> runs depth-first search and lists the vertices in reverse order of finishing.</li></ul>${tCx(["Time O(V + E)","Space O(V + E)"])}<div class="note">A graph can have more than one valid topological order. Any order that respects every edge is correct.</div>`],
-["Visual Representation – A Dependency Graph",`<p>Consider the graph with edges 0 → 1, 0 → 2, 1 → 3 and 2 → 3.</p>${D.toposort()}<p>Vertex 0 has no prerequisites, vertices 1 and 2 need 0, and vertex 3 needs both 1 and 2. Valid orders are 0 1 2 3 and 0 2 1 3.</p>`],
-["Visual Representation – In-Degrees and the Queue",`<p>Kahn’s algorithm starts by counting in-degrees.</p>${tb2(["Vertex","0","1","2","3"],[["In-degree","0","1","1","2"]])}<div class="flow">${tN("Queue vertices with in-degree 0","hl")}${tA}${tN("Remove a vertex and output it")}${tA}${tN("Reduce in-degree of its neighbours")}${tA}${tN("Queue any neighbour that reaches 0","hl")}</div>`],
-["Worked Examples",`<h3>Example 1: Diamond graph</h3>${tEx("Edges 0→1, 0→2, 1→3, 2→3","In-degrees are 0, 1, 1, 2.","Queue: [0]\nRemove 0 → in-degrees of 1 and 2 become 0 → Queue: [1, 2]\nRemove 1 → in-degree of 3 becomes 1 → Queue: [2]\nRemove 2 → in-degree of 3 becomes 0 → Queue: [3]\nRemove 3 → Queue: [ ]\n\nOrder: 0 1 2 3")}<h3>Example 2: Six tasks</h3>${tEx("Edges A→B, A→D, B→C, B→E, D→E, E→F, C→F","In-degrees: A 0, B 1, C 1, D 1, E 2, F 2.","Queue: [A]\nRemove A → B and D reach 0 → Queue: [B, D]\nRemove B → C reaches 0, E drops to 1 → Queue: [D, C]\nRemove D → E reaches 0 → Queue: [C, E]\nRemove C → F drops to 1 → Queue: [E]\nRemove E → F reaches 0 → Queue: [F]\nRemove F\n\nOrder: A B D C E F")}<h3>Example 3: A cycle</h3>${tEx("Edges 0→1, 1→2, 2→0","Every vertex has in-degree 1.","Queue starts empty: no vertex has in-degree 0\nOutput size = 0, which is less than V = 3\n\nCycle detected: no topological order exists")}`],
-["Two Ways to Sort",`<h3>Kahn’s algorithm (queue method)</h3><p>Works forwards: repeatedly output a vertex with no remaining prerequisites. If fewer than V vertices are output, the remaining ones wait on each other, so there is a cycle.</p><h3>DFS method</h3><p>Run a depth-first search. When a vertex has finished exploring all its neighbours, push it on a stack. Popping the stack at the end gives a topological order. Finding an edge back to a vertex that is still being explored signals a cycle.</p><div class="note">Both methods take O(V + E) time. Kahn’s method needs in-degrees and a queue; the DFS method needs recursion or a stack.</div>`],
-["Algorithm / Pseudocode",`<p>Kahn’s algorithm with cycle detection:</p>${tWin("pseudocode",`TOPOLOGICAL_SORT(graph):
-    Compute indegree[v] for every vertex v
-    Queue q = all vertices with indegree 0
-    order = empty list
-    WHILE q is not empty:
-        u = q.pop()
-        Append u to order
-        FOR each neighbour v of u:
+    C11 = P1 + P4 - P5 + P7    C12 = P3 + P5
+    C21 = P2 + P4              C22 = P1 - P2 + P3 + P6
+    return C`,
+combinatorics:`GENERATE(i):
+    if i = n: print a[0..n-1]; return
+    for k = i to n-1:
+        swap(a[i], a[k])
+        GENERATE(i + 1)
+        swap(a[i], a[k])        // backtrack`,
+toposort:`KAHN(G):
+    compute indegree[v] for every vertex v
+    enqueue every v with indegree[v] = 0
+    while queue is not empty:
+        u = dequeue; append u to order
+        for each edge u -> v:
             indegree[v] = indegree[v] - 1
-            IF indegree[v] == 0:
-                q.push(v)
-    IF size(order) != V:
-        REPORT "Cycle detected"
-    RETURN order`)}<p>The algorithm removes one ready task at a time and updates the tasks that were waiting for it.</p>`],
-["Time Complexity Analysis",`${tb2(["Step","Cost"],[["Computing in-degrees","O(V + E)"],["Queue processing","O(V + E)"],["Total time","O(V + E)"],["Space","O(V + E)"]])}<p>Every vertex is queued and removed once and every edge is examined once. Best, average and worst cases are all O(V + E).</p>`],
-["Applications",list(["Course prerequisites and study plans.","Build systems and compilation order.","Package managers resolving dependencies.","Task scheduling and project planning.","Instruction ordering in compilers."])],
-["Advantages and Limitations",tLi("Advantages",["Linear time in the size of the graph.","Detects cycles automatically.","Simple to implement with a queue."])+tLi("Limitations",["Works only for directed acyclic graphs.","The order is not unique, so extra rules are needed if a specific order is wanted.","Gives no information about how long each task takes."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Define a DAG and a topological order.","Compute in-degrees and run Kahn’s algorithm by hand.","Detect cycles using the count of processed vertices.","Describe the DFS-based method.","State and justify the O(V + E) complexity."])}`],
-["Conclusion","<p>Topological sorting turns a set of dependencies into a valid working order. Kahn’s algorithm does this in linear time and also reveals cycles, which makes it a basic tool in scheduling and build systems.</p>"]]);
- 
-TH2.skiplists=x=>tPage(x,"Skip Lists","Layered linked lists with expected O(log n) search, insertion and deletion.",[
-["Introduction",`<p>A skip list, introduced by William Pugh in 1990, is a sorted linked list with extra “express lanes” on top. It supports searching, insertion and deletion in expected O(log n) time without the rebalancing work needed by balanced trees.</p><p>It uses randomness: each new element is given a random height, and this keeps the structure balanced on average.</p>`],
-["Description of the Topic",`<p>A skip list stores keys in several levels of linked lists. Level 0 contains every key; each higher level contains a random subset of the level below.</p><p><b>Important concepts:</b></p><ul><li><b>Level 0:</b> a normal sorted linked list holding all keys.</li><li><b>Express lanes:</b> higher levels that skip over many keys at once.</li><li><b>Random height:</b> a new key is promoted to the next level with probability 1/2, like flipping a coin.</li><li><b>Head node:</b> a sentinel at the left of every level where searches start.</li></ul>${tCx(["Expected search / insert / delete = O(log n)"])}<h4>The rules</h4><ul><li><b>Search:</b> start at the top level, move right while the next key is smaller than the target, then drop down one level; repeat.</li><li><b>Insert:</b> find the predecessor at every level, choose a random height and splice the new node in.</li><li><b>Delete:</b> find the predecessors and bypass the node on every level where it appears.</li></ul>`],
-["Visual Representation – The Levels",`<p>A skip list holding 5, 10, 15, 20, 25 and 30. Level 0 holds all keys; higher levels hold fewer.</p>${D.skiplists()}<p>The top level L2 jumps 5 → 20 → 30, the middle level L1 adds 10, and L0 lists every key.</p>`],
-["Visual Representation – Search Path",`<p>Searching for 25 in the list above:</p>${tb2(["Level","Movement","Action"],[["L2","5 → 20","next key is 30, too large: drop down"],["L1","stay at 20","next key is 30, too large: drop down"],["L0","20 → 25","25 found"]])}<p>Only three moves were needed instead of walking through every key.</p>`],
-["Worked Examples",`<h3>Example 1: Search</h3>${tEx("Search 25","Use the list L2: 5 20 30, L1: 5 10 20 30, L0: 5 10 15 20 25 30.","L2: from 5, next is 20 < 25, move to 20; next is 30 ≥ 25, drop\nL1: at 20, next is 30 ≥ 25, drop\nL0: at 20, next is 25 → found")}<h3>Example 2: Insert</h3>${tEx("Insert 17 with random height 1","The coin flips give levels 0 and 1.","Predecessors: L1 → 10 (next is 20), L0 → 15 (next is 20)\nSplice 17 after 10 on L1 and after 15 on L0\n\nL1: 5 10 17 20 30\nL0: 5 10 15 17 20 25 30")}<h3>Example 3: Delete</h3>${tEx("Delete 20","20 appears on levels L2, L1 and L0.","Predecessors: L2 → 5, L1 → 10, L0 → 15\nBypass 20 on every level\n\nL2: 5 30\nL1: 5 10 30\nL0: 5 10 15 25 30")}`],
-["Random Level Selection",`<p>When a key is inserted its height is chosen by flipping a fair coin until tails appears. The number of heads is the height.</p>${tb2(["Height","Probability"],[["Level 0 only","1/2"],["Reaches level 1","1/4"],["Reaches level 2","1/8"],["Reaches level k","1/2^k"]])}<p>So about half of the keys appear on level 1, a quarter on level 2, and so on. The number of levels is about log₂ n, and a search takes about two steps per level on average, which gives O(log n) expected time.</p><div class="note">The levels are random, but level 0 is always sorted. Only the speed depends on luck, never the correctness of the answer.</div>`],
-["Algorithm / Pseudocode",`<p>Search, random height and insertion:</p>${tWin("pseudocode",`SEARCH(key):
+            if indegree[v] = 0: enqueue v
+    if length(order) < V: report cycle
+    else return order`,
+skiplists:`SEARCH(key):
     cur = head
-    FOR level = top DOWN TO 0:
-        WHILE cur.next[level] exists AND cur.next[level].key < key:
+    for level = top downto 0:
+        while cur.next[level] exists and cur.next[level].key < key:
             cur = cur.next[level]
     cur = cur.next[0]
-    RETURN cur exists AND cur.key == key
- 
-RANDOM_LEVEL():
-    level = 0
-    WHILE coin flip is heads AND level < MAX:
-        level = level + 1
-    RETURN level
+    return cur exists and cur.key = key
  
 INSERT(key):
-    Find update[level] = last node before key on each level
-    h = RANDOM_LEVEL()
-    Create node with height h
-    FOR level = 0 TO h:
-        node.next[level] = update[level].next[level]
-        update[level].next[level] = node`)}`],
-["Time Complexity Analysis",`${tb2(["Operation","Expected","Worst case"],[["Search","O(log n)","O(n)"],["Insert","O(log n)","O(n)"],["Delete","O(log n)","O(n)"],["Space","O(n) expected","O(n × number of levels)"]])}<p>The worst case happens only if almost every node gets a very large height, which is extremely unlikely. In practice the expected bounds are what we observe.</p>`],
-["Applications",list(["Ordered in-memory dictionaries and sets.","Database indexes and sorted storage engines.","Concurrent ordered maps, since inserts change only a few pointers.","Range queries on sorted data."])],
-["Advantages and Limitations",tLi("Advantages",["Simple to implement compared with balanced trees.","No rotations or rebalancing.","Easy to make thread-safe because updates are local."])+tLi("Limitations",["Complexity is only expected, not guaranteed.","Extra pointers use more memory.","Poorer cache performance than arrays."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Describe the level structure of a skip list.","Search, insert into and delete from a skip list by hand.","Explain how random heights keep the list balanced.","Justify the expected O(log n) running time.","Compare skip lists with balanced search trees."])}`],
-["Conclusion","<p>Skip lists replace complicated balancing rules with simple randomness. They give fast expected searching, insertion and deletion in a structure that is easy to code, at the price of extra pointers and probabilistic guarantees.</p>"]]);
- 
-TH2.boyermoore=x=>tPage(x,"Boyer–Moore Pattern Matching","Comparing from right to left and skipping alignments with the bad-character rule.",[
-["Introduction",`<p>Pattern matching asks where a short pattern occurs inside a longer text. The Boyer–Moore algorithm searches by comparing the pattern from its right end and, after a mismatch, shifts the pattern by more than one position.</p><p>Because many alignments are never examined, it is often much faster than the naive method, and it tends to get faster as the pattern gets longer.</p>`],
-["Description of the Topic",`<p>Let the text have length n and the pattern length m. The pattern is slid along the text; at each alignment the characters are compared from right to left.</p><p><b>Important concepts:</b></p><ul><li><b>Right-to-left comparison:</b> a mismatch near the right end rules out the alignment immediately.</li><li><b>Last-occurrence table:</b> last[c] stores the final index of character c in the pattern, or −1 if c is absent.</li><li><b>Bad-character rule:</b> on a mismatch, shift the pattern so that the mismatched text character lines up with its last occurrence in the pattern.</li><li><b>Good-suffix rule:</b> a second shift rule based on the part of the pattern already matched. The lab uses only the bad-character rule.</li></ul>${tCx(["shift = max(1, j − last[text character])"])}<p>Here j is the pattern index where the mismatch happened.</p>`],
-["Visual Representation – Sliding the Pattern",`<p>Text ABCAAABCD and pattern ABCD:</p><pre class="io">Text:     A B C A A A B C D
-Shift 0:  A B C D            D vs A  mismatch
-Shift 3:        A B C D      D vs B  mismatch
-Shift 5:              A B C D   all match</pre><p>Only three alignments were tried; the naive method would try up to six.</p>`],
-["Visual Representation – The Bad-Character Rule",`<p>For the pattern ABCD the last-occurrence table is:</p>${tb2(["Character","A","B","C","D","others"],[["last","0","1","2","3","−1"]])}${tb2(["Situation","Shift"],[["Mismatched text character is in the pattern, left of j","j − last[c]: align it with its last occurrence"],["Mismatched text character is not in the pattern","j + 1: jump the pattern past it"],["Its last occurrence is to the right of j","at least 1, so the pattern always moves forward"]])}`],
-["Worked Examples",`<h3>Example 1: Pattern found</h3>${tEx("Text ABCAAABCD, pattern ABCD","n = 9, m = 4.","s = 0: D vs A mismatch, j = 3, last[A] = 0 → shift 3\ns = 3: D vs B mismatch, j = 3, last[B] = 1 → shift 2\ns = 5: D, C, B, A all match → found at index 5")}<h3>Example 2: Pattern absent</h3>${tEx("Text XYZXYZ, pattern ABC","n = 6, m = 3; X, Y, Z are not in the pattern.","s = 0: C vs Z mismatch, j = 2, last[Z] = −1 → shift 3\ns = 3: C vs Z mismatch → shift 3, s = 6 is beyond n − m\n\nNot found after only 2 comparisons")}<h3>Example 3: Overlapping matches</h3>${tEx("Text AAAAA, pattern AA","After a match, shift = m − last[next text character] = 2 − 1 = 1.","Found at index 0\nFound at index 1\nFound at index 2\nFound at index 3\n\nTotal occurrences: 4")}`],
-["Good-Suffix Rule and the Full Algorithm",`<p>The bad-character rule looks only at the mismatched character. The good-suffix rule looks at the suffix of the pattern that has already matched and finds the next place in the pattern where that suffix (or part of it) occurs.</p><p>The full Boyer–Moore algorithm takes the larger of the two shifts. Using both rules improves the worst-case behaviour.</p><div class="note">The lab implementation uses the bad-character rule only, which is simpler and already shows the main idea of skipping alignments.</div>`],
-["Algorithm / Pseudocode",`<p>Boyer–Moore with the bad-character rule:</p>${tWin("pseudocode",`BOYER_MOORE(text, pattern):
-    n = length(text), m = length(pattern)
-    FOR every character c: last[c] = -1
-    FOR i = 0 TO m - 1: last[pattern[i]] = i
+    walk as in SEARCH, saving update[level] = cur
+    h = random height (coin flips)
+    for level = 0 to h-1:
+        new.next[level] = update[level].next[level]
+        update[level].next[level] = new`,
+boyermoore:`PREPROCESS(pattern): last[c] = -1 for every c; last[pattern[i]] = i
+SEARCH(text, pattern):
     s = 0
-    WHILE s <= n - m:
+    while s <= n - m:
         j = m - 1
-        WHILE j >= 0 AND pattern[j] == text[s + j]:
-            j = j - 1
-        IF j < 0:
-            REPORT match at s
-            IF s + m < n: s = s + m - last[text[s + m]]
-            ELSE:         s = s + 1
-        ELSE:
-            s = s + MAX(1, j - last[text[s + j]])`)}`],
-["Time Complexity Analysis",`${tb2(["Case","Time"],[["Preprocessing","O(m + 256)"],["Best case","O(n/m)"],["Typical case","Sublinear"],["Worst case (bad-character only)","O(nm)"],["Space","O(m + 256)"]])}<p>The best case occurs when every comparison fails on the last character and the pattern can jump a full m positions. The worst case occurs on highly repetitive text where shifts are only 1.</p>`],
-["Applications",list(["Text editors (find and replace).","grep-style command-line search tools.","DNA and protein sequence search.","Intrusion detection and virus-signature scanning."])],
-["Advantages and Limitations",tLi("Advantages",["Often examines only a fraction of the characters of the text.","Gets faster as the pattern becomes longer.","Needs only a small preprocessing table."])+tLi("Limitations",["Bad-character rule alone has an O(nm) worst case.","Less effective for very small alphabets such as DNA, where shifts are short.","Preprocessing is wasted for very short texts."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["Explain why comparing from the right helps.","Build the last-occurrence table for a pattern.","Apply the bad-character shift by hand.","Find all occurrences, including overlapping ones.","State the best, typical and worst-case running times."])}`],
-["Conclusion","<p>Boyer–Moore shows that a good pattern-matching algorithm does not need to look at every character. By comparing from the right and using the bad-character rule to skip alignments, it finds all occurrences quickly on typical text.</p>"]]);
+        while j >= 0 and pattern[j] = text[s + j]: j = j - 1
+        if j < 0:
+            report s
+            s = s + (s + m < n ? m - last[text[s + m]] : 1)
+        else:
+            s = s + max(1, j - last[text[s + j]])`,
+tsp:`TSP(i, cost):               // p[0] = city 0
+    if i = n:
+        total = cost + c[p[n-1]][0]
+        if total < best: best = total; save tour
+        return
+    for k = i to n-1:
+        swap(p[i], p[k])
+        TSP(i + 1, cost + c[p[i-1]][p[i]])
+        swap(p[i], p[k])`};
+const P={
+strassen:{why:["Structure M wraps a fixed 16 × 16 array so matrices can be returned by value without library containers.","add(x, y, n, s) computes x + s·y, so s = −1 gives subtraction.","main pads to a power of two with zeros and prints only the n × n corner."],code:`#include <iostream>
+using namespace std;
+const int MX = 16;
+struct M { int a[MX][MX]; };
+M add(M x, M y, int n, int s) {
+    M r;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) r.a[i][j] = x.a[i][j] + s * y.a[i][j];
+    return r;
+}
+M strassen(M A, M B, int n) {
+    M C;
+    if (n == 1) { C.a[0][0] = A.a[0][0] * B.a[0][0]; return C; }
+    int h = n / 2;
+    M a11, a12, a21, a22, b11, b12, b21, b22;
+    for (int i = 0; i < h; i++)
+        for (int j = 0; j < h; j++) {
+            a11.a[i][j] = A.a[i][j];     a12.a[i][j] = A.a[i][j + h];
+            a21.a[i][j] = A.a[i + h][j]; a22.a[i][j] = A.a[i + h][j + h];
+            b11.a[i][j] = B.a[i][j];     b12.a[i][j] = B.a[i][j + h];
+            b21.a[i][j] = B.a[i + h][j]; b22.a[i][j] = B.a[i + h][j + h];
+        }
+    M p1 = strassen(add(a11, a22, h, 1), add(b11, b22, h, 1), h);
+    M p2 = strassen(add(a21, a22, h, 1), b11, h);
+    M p3 = strassen(a11, add(b12, b22, h, -1), h);
+    M p4 = strassen(a22, add(b21, b11, h, -1), h);
+    M p5 = strassen(add(a11, a12, h, 1), b22, h);
+    M p6 = strassen(add(a21, a11, h, -1), add(b11, b12, h, 1), h);
+    M p7 = strassen(add(a12, a22, h, -1), add(b21, b22, h, 1), h);
+    for (int i = 0; i < h; i++)
+        for (int j = 0; j < h; j++) {
+            C.a[i][j] = p1.a[i][j] + p4.a[i][j] - p5.a[i][j] + p7.a[i][j];
+            C.a[i][j + h] = p3.a[i][j] + p5.a[i][j];
+            C.a[i + h][j] = p2.a[i][j] + p4.a[i][j];
+            C.a[i + h][j + h] = p1.a[i][j] - p2.a[i][j] + p3.a[i][j] + p6.a[i][j];
+        }
+    return C;
+}
+int main() {
+    int n, sz = 1; cin >> n;
+    while (sz < n) sz *= 2;
+    M A, B;
+    for (int i = 0; i < sz; i++)
+        for (int j = 0; j < sz; j++) { A.a[i][j] = 0; B.a[i][j] = 0; }
+    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) cin >> A.a[i][j];
+    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) cin >> B.a[i][j];
+    M C = strassen(A, B, sz);
+    cout << "Product Matrix:" << endl;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) cout << C.a[i][j] << "  ";
+        cout << endl;
+    }
+    return 0;
+}`},
+combinatorics:{why:["swp is our own swap, so no <algorithm> is needed.","gen(i) fixes position i by swapping in each candidate k ≥ i.","The second swp undoes the choice before the next candidate is tried."],code:`#include <iostream>
+using namespace std;
+int a[10], n;
+void swp(int &x, int &y) { int t = x; x = y; y = t; }
+void gen(int i) {
+    if (i == n) {
+        for (int k = 0; k < n; k++) cout << a[k] << " ";
+        cout << endl;
+        return;
+    }
+    for (int k = i; k < n; k++) {
+        swp(a[i], a[k]);   // choose
+        gen(i + 1);
+        swp(a[i], a[k]);   // backtrack
+    }
+}
+int main() {
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> a[i];
+    cout << "All Permutations:" << endl;
+    gen(0);
+    return 0;
+}`},
+toposort:{why:["Plain arrays replace vector and queue: q[] with head and tail indices is the queue.","Because nothing is ever overwritten, q[0..tail) is also the finished order.","If tail ends below V, some vertices never reached in-degree 0: a cycle."],code:`#include <iostream>
+using namespace std;
+int main() {
+    int V, E, g[20][20], indeg[20], q[20], head = 0, tail = 0;
+    cin >> V >> E;
+    for (int i = 0; i < V; i++) {
+        indeg[i] = 0;
+        for (int j = 0; j < V; j++) g[i][j] = 0;
+    }
+    for (int e = 0; e < E; e++) {
+        int u, v; cin >> u >> v;
+        g[u][v] = 1; indeg[v]++;
+    }
+    for (int i = 0; i < V; i++)
+        if (indeg[i] == 0) q[tail++] = i;
+    while (head < tail) {
+        int u = q[head++];
+        for (int v = 0; v < V; v++)
+            if (g[u][v] && --indeg[v] == 0) q[tail++] = v;
+    }
+    if (tail != V) cout << "Cycle detected!" << endl;
+    else {
+        cout << "Topological Order: ";
+        for (int i = 0; i < V; i++) cout << q[i] << " ";
+        cout << endl;
+    }
+    return 0;
+}`},
+skiplists:{why:["coin() is our own pseudo-random generator, so <cstdlib> is not needed.","insert walks down like search, remembering the last node visited on each level in up[].","A new node is spliced into levels 0 to lv−1 using those saved nodes."],code:`#include <iostream>
+using namespace std;
+const int MAXL = 4;
+struct Node { int key; Node* nx[MAXL]; };
+unsigned seed = 7;
+int coin() { seed = seed * 1103515245u + 12345u; return (seed >> 16) & 1; }
+Node* head;
+Node* newNode(int k) {
+    Node* p = new Node; p->key = k;
+    for (int i = 0; i < MAXL; i++) p->nx[i] = 0;
+    return p;
+}
+void insert(int k) {
+    Node* up[MAXL]; Node* cur = head;
+    for (int l = MAXL - 1; l >= 0; l--) {
+        while (cur->nx[l] && cur->nx[l]->key < k) cur = cur->nx[l];
+        up[l] = cur;
+    }
+    int lv = 1;
+    while (lv < MAXL && coin()) lv++;
+    Node* p = newNode(k);
+    for (int l = 0; l < lv; l++) { p->nx[l] = up[l]->nx[l]; up[l]->nx[l] = p; }
+}
+bool search(int k) {
+    Node* cur = head;
+    for (int l = MAXL - 1; l >= 0; l--)
+        while (cur->nx[l] && cur->nx[l]->key < k) cur = cur->nx[l];
+    cur = cur->nx[0];
+    return cur && cur->key == k;
+}
+int main() {
+    int n, k, s; char w[10];
+    cin >> n; head = newNode(-1);
+    for (int i = 0; i < n; i++) { cin >> k; insert(k); }
+    cin >> w >> s;
+    cout << "Level 0:";
+    for (Node* p = head->nx[0]; p; p = p->nx[0]) cout << " " << p->key;
+    cout << endl;
+    if (search(s)) cout << "Found " << s << endl;
+    else cout << s << " not found" << endl;
+    return 0;
+}`},
+boyermoore:{why:["len() replaces strlen; char arrays replace string.","last[] has 256 slots, one per character, filled with −1 then with last positions.","One loop handles every case, including a pattern longer than the text (the loop never runs)."],code:`#include <iostream>
+using namespace std;
+int len(const char* s) { int l = 0; while (s[l]) l++; return l; }
+int main() {
+    char t[200], p[50];
+    cin >> t >> p;
+    int n = len(t), m = len(p), last[256], cnt = 0;
+    for (int i = 0; i < 256; i++) last[i] = -1;
+    for (int i = 0; i < m; i++) last[(unsigned char)p[i]] = i;
+    int s = 0;
+    while (s <= n - m) {
+        int j = m - 1;
+        while (j >= 0 && p[j] == t[s + j]) j--;
+        if (j < 0) {
+            cout << "Pattern found at index " << s << endl;
+            cnt++;
+            s += (s + m < n) ? m - last[(unsigned char)t[s + m]] : 1;
+        } else {
+            int sh = j - last[(unsigned char)t[s + j]];
+            s += (sh > 1) ? sh : 1;
+        }
+    }
+    if (cnt == 0) cout << "Pattern not found!" << endl;
+    cout << "Total occurrences: " << cnt << endl;
+    return 0;
+}`},
+tsp:{why:["p[] holds the current tour; p[0] stays 0 so every tour starts at city 0.","solve(i, cost) tries each remaining city for position i using swap-and-restore.","At i = n the closing leg back to city 0 is added and the best tour is saved."],code:`#include <iostream>
+using namespace std;
+int n, c[10][10], p[10], bp[10], best = 1000000000;
+void swp(int &x, int &y) { int t = x; x = y; y = t; }
+void solve(int i, int cost) {
+    if (i == n) {
+        int total = cost + c[p[n - 1]][0];
+        if (total < best) {
+            best = total;
+            for (int k = 0; k < n; k++) bp[k] = p[k];
+        }
+        return;
+    }
+    for (int k = i; k < n; k++) {
+        swp(p[i], p[k]);
+        solve(i + 1, cost + c[p[i - 1]][p[i]]);
+        swp(p[i], p[k]);
+    }
+}
+int main() {
+    cin >> n;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) cin >> c[i][j];
+    for (int i = 0; i < n; i++) p[i] = i;
+    solve(1, 0);
+    cout << "Minimum cost: " << best << endl << "Best tour: ";
+    for (int k = 0; k < n; k++) cout << bp[k] << " ";
+    cout << 0 << endl;
+    return 0;
+}`}};
+const PN=k=>parseFloat(k)*(/K$/i.test(k)?1000:1);
+function xy(xs,xl,xt,yt,S){const W=520,H=290,l=58,r=16,t=26,b=46,x0=Math.min(...xs),x1=Math.max(...xs),all=S.flatMap(q=>q.ys.filter(v=>v!=null)),my=Math.max(...all,all.length?1e-9:1);const X=x=>l+(x-x0)/((x1-x0)||1)*(W-l-r),Y=y=>H-b-y/my*(H-b-t),f=v=>v>=1e5?v.toExponential(1):+v.toPrecision(3);let s='';for(let k=0;k<=4;k++){const v=my*k/4,y=Y(v);s+=`<line x1="${l}" y1="${y}" x2="${W-r}" y2="${y}" class="g"/><text x="${l-6}" y="${y}" text-anchor="end">${f(v)}</text>`}xs.forEach((x,i)=>s+=`<text x="${X(x)}" y="${H-b+16}" text-anchor="middle">${xl[i]}</text>`);s+=`<line x1="${l}" y1="${t}" x2="${l}" y2="${H-b}" class="a"/><line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" class="a"/><text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle">${xt}</text><text x="12" y="${H/2}" text-anchor="middle" transform="rotate(-90 12 ${H/2})">${yt}</text>`;S.forEach((q,j)=>{const p=xs.map((x,i)=>q.ys[i]==null?null:[X(x),Y(q.ys[i])]).filter(Boolean);s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${q.c}" stroke-width="2.5"/>`+p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" style="fill:${q.c};stroke:none"/>`).join('');if(S.length>1)s+=`<text x="${l+10+j*170}" y="12" text-anchor="start" style="fill:${q.c}">&#9632; ${q.n}</text>`});return `<svg class="xy" viewBox="0 0 ${W} ${H}">${s}</svg>`}
+const fct=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
+const FN={strassen:[["Strassen n^2.807",n=>Math.pow(n,2.807)],["Conventional n³",n=>n*n*n]],combinatorics:[["n · n!",n=>n*fct(n)]],toposort:[["V² (matrix)",n=>n*n],["V + E (lists, E≈2V)",n=>3*n]],skiplists:[["log₂ n (skip list)",n=>Math.log2(n)],["n (linked list)",n=>n]],boyermoore:[["n/m best (m=5)",n=>n/5],["n typical",n=>n],["nm worst",n=>5*n]],tsp:[["(n−1)! brute force",n=>fct(n-1)],["n²·2ⁿ Held–Karp",n=>n*n*Math.pow(2,n)]]};
+const COL=["var(--ac)","var(--ac2)","#8b5cf6"];
+const TG=(id,b)=>{const xs=b[0].map(PN);return "<h3>Growth of the running time (theory)</h3>"+xy(xs,b[0],b[2],"operations (relative)",FN[id].map((q,i)=>({n:q[0],c:COL[i],ys:xs.map(q[1])})))+'<p class="cap">Theoretical curves, not measured times.</p>'};
+function wirePerf(){const ins=[...document.querySelectorAll(".pf")],bx=$("#pb"),xs=ins.map(i=>PN(i.dataset.l)),xl=ins.map(i=>i.dataset.l);const draw=()=>{bx.innerHTML=xy(xs,xl,"input size","time (ms)",[{n:"measured",c:"var(--ac)",ys:ins.map(i=>i.value===""?null:+i.value)}])};ins.forEach(i=>i.oninput=draw);draw()}
+function wirePerfOld(){const ins=[...document.querySelectorAll(".pf")],bx=$("#pb");const draw=()=>{const v=ins.map(i=>+i.value||0),m=Math.max(...v,1e-9);bx.innerHTML=ins.map((i,k)=>`<div style="height:${v[k]/m*100}%"><span>${i.dataset.l}</span></div>`).join("")};ins.forEach(i=>i.oninput=draw);draw()}
+function lab(x){const l=x.lab,e=E[x.id],p=P[x.id],b=e.bars,s=l.tests[1]||l.tests[0],w=BW[x.id];return pageTabs(x,"l")+`<div class="tag">Lab ${l.n}</div><h1>${x.t}</h1><p class="lead">${e.in}</p>
+<h2>01. Problem definition</h2><div class="card"><dl><dt>Input</dt><dd>${e.io[0]}</dd><dt>Output</dt><dd>${e.io[1]}</dd><dt>Objective</dt><dd>${l.g}</dd></dl></div>
+<h2>02. Algorithm / pseudocode</h2><pre>${esc(PS[x.id])}</pre>${D[x.id]()}
+<h2>03. Program implementation</h2><p>Plain C++ with only &lt;iostream&gt; for input and output. No vector, queue, string, swap, max or other library helpers.</p><pre>${esc(p.code)}</pre>${list(p.why)}
+<h2>04. Sample input and output</h2><div class="term"><b>Input</b>
+${esc(s[1])}
  
-TH2.tsp=x=>tPage(x,"Travelling Salesperson Problem","Finding the cheapest tour that visits every city exactly once.",[
-["Introduction",`<p>The Travelling Salesperson Problem (TSP) asks: given a set of cities and the cost of travelling between each pair, what is the cheapest round trip that visits every city exactly once and returns to the start?</p><p>In graph terms it is the search for a minimum-cost Hamiltonian cycle. TSP is a classic hard problem: no algorithm is known that solves every instance quickly, so it is used to study the limits of efficient computation.</p>`],
-["Description of the Topic",`<p>Cities are vertices and travel costs are edge weights.</p><p><b>Important concepts:</b></p><ul><li><b>Tour:</b> a closed route that visits every city once.</li><li><b>Hamiltonian cycle:</b> a cycle through every vertex exactly once.</li><li><b>Brute force:</b> fix the start city and try every order of the remaining n − 1 cities, giving (n − 1)! tours.</li><li><b>Held–Karp dynamic programming:</b> stores the best cost of reaching each subset of cities ending at each city and reuses these answers.</li></ul>${tCx(["Brute force: (n − 1)! tours","DP[S][j] = min over i in S−{j} of DP[S−{j}][i] + cost[i][j]"])}`],
-["Visual Representation – The Cities",`<p>Four cities A, B, C and D with costs A–B 10, A–C 15, A–D 20, B–C 35, B–D 25 and C–D 30.</p>${D.tsp()}<p>The highlighted route is the cheapest tour, A → B → D → C → A, with cost 80.</p>`],
-["Visual Representation – All Tours",`<p>Fixing A as the start gives (4 − 1)! = 6 tours:</p>${tb2(["Tour","Cost"],[["A → B → C → D → A","10 + 35 + 30 + 20 = 95"],["A → B → D → C → A","10 + 25 + 30 + 15 = 80 (best)"],["A → C → B → D → A","15 + 35 + 25 + 20 = 95"],["A → C → D → B → A","15 + 30 + 25 + 10 = 80 (reverse of best)"],["A → D → B → C → A","20 + 25 + 35 + 15 = 95"],["A → D → C → B → A","20 + 30 + 35 + 10 = 95"]])}`],
-["Worked Examples",`<h3>Example 1: Counting tours</h3>${tEx("How many tours for n cities?","Fix the start city; arrange the other n − 1 cities in every order.","n = 4:  3! = 6 tours\nn = 5:  4! = 24 tours\nn = 10: 9! = 362,880 tours\nn = 20: 19! ≈ 1.2 × 10¹⁷ tours")}<h3>Example 2: Brute force</h3>${tEx("The four cities above","Add up the cost of each of the 6 tours.","Costs: 95, 80, 95, 80, 95, 95\nMinimum cost = 80\nBest tour: A → B → D → C → A")}<h3>Example 3: Held–Karp</h3>${tEx("Same four cities, start at A","DP[S, j] is the cheapest path from A through the cities in S ending at j.","One city:   DP[{B},B] = 10, DP[{C},C] = 15, DP[{D},D] = 20\nTwo cities: DP[{B,C},C] = 45, DP[{B,C},B] = 50\n            DP[{B,D},D] = 35, DP[{B,D},B] = 45\n            DP[{C,D},D] = 45, DP[{C,D},C] = 50\nAll three:  end B = 70, end C = 65, end D = 75\nAdd the way home: 70+10 = 80, 65+15 = 80, 75+20 = 95\n\nMinimum cost = 80")}`],
-["Brute Force versus Dynamic Programming",`<div class="flow">${tN("Fix a start city","hl")}${tA}<div class="row">${tN("Brute force: try every order of the other cities")}${tN("Held–Karp: build best paths for subsets of cities")}</div>${tA}${tN("Choose the cheapest complete tour","hl")}</div><p>Brute force is simple and exact but explodes factorially. Held–Karp reuses the best answers for smaller subsets, so it needs only O(n²·2ⁿ) time, which is still exponential but far smaller than n! for moderate n.</p>`],
-["Algorithm / Pseudocode",`<p>Brute force, followed by the Held–Karp recurrence:</p>${tWin("pseudocode",`BRUTE_FORCE_TSP(cost, n):
-    best = INFINITY
-    FOR each permutation p of cities 1 .. n-1:
-        c = cost[0][p[0]] + cost[p[0]][p[1]] + ... + cost[p[n-2]][0]
-        IF c < best:
-            best = c, tour = p
-    RETURN best, tour
- 
-HELD_KARP(cost, n):
-    DP[{j}][j] = cost[0][j] for every city j
-    FOR each subset S of size 2 .. n-1:
-        FOR each j in S:
-            DP[S][j] = MIN over i in S - {j} of DP[S - {j}][i] + cost[i][j]
-    RETURN MIN over j of DP[all cities][j] + cost[j][0]`)}`],
-["Time Complexity Analysis",`${tb2(["Method","Time","Space"],[["Brute force","O(n!)","O(n)"],["Held–Karp","O(n²·2ⁿ)","O(n·2ⁿ)"]])}<p>Brute force is practical up to about 10 cities and Held–Karp up to about 20. Beyond that, approximation or heuristic methods are used.</p>`],
-["Applications",list(["Delivery and vehicle routing.","Circuit-board drilling and manufacturing paths.","Robot and drone path planning.","Itinerary planning and logistics.","DNA sequencing and other ordering problems."])],
-["Advantages and Limitations",tLi("Advantages",["Brute force always finds the exact optimum and is easy to code.","Held–Karp gives the exact answer much faster than brute force.","A standard benchmark for studying hard problems."])+tLi("Limitations",["The number of tours grows factorially.","Exact methods are impractical for large instances.","Real instances usually need approximation methods such as nearest neighbour or Christofides’ algorithm."])],
-["Learning Outcomes",`<p>After studying this topic, I am able to:</p>${list(["State the Travelling Salesperson Problem.","Count the tours for n cities.","Solve a small instance by brute force.","Apply the Held–Karp recurrence by hand.","Compare the time and space of the two methods."])}`],
-["Conclusion","<p>The Travelling Salesperson Problem shows how quickly the number of possibilities can grow. Brute force and dynamic programming both find the optimal tour, but only dynamic programming extends a little further, and larger instances need approximate methods.</p>"]]);
+<b>Output</b>
+${esc(s[2])}</div>
+<h2>05. Dry run</h2>${tb2(e.dry[0],e.dry[1])}
+<h2>06. Test cases</h2><p>Pick a case, then run it.</p><div class="btns" id="tb">${l.tests.map((t,i)=>`<button data-i="${i}" class="${i?"":"on"}">${t[0]}</button>`).join("")}</div><div class="term" id="term"></div><div class="btns"><button class="run" id="run">▶ Run program</button></div>
+<h2>07. Time complexity</h2>${tb2(["Case","Time"],[["Best",w[0]],["Average",w[1]],["Worst",w[2]]])}<p>${l.x}</p>${TG(x.id,b)}
+<h2>08. Space complexity</h2><p>${w[3]}</p>
+<h2>09. Performance observation</h2><p>Compile and run the program for each size, then type your measured running time in milliseconds. The graph draws itself from your numbers.</p><table><tr><th>${b[2]}</th><th>Running time (ms)</th></tr>${b[0].map(k=>`<tr><td>${k}</td><td><input class="pf" data-l="${k}" type="number" min="0" step="any" placeholder="ms"></td></tr>`).join("")}</table><div id="pb"></div><p class="cap">Running time (line graph) against ${b[2]}</p>
+<h2>10. Comparison with an alternative approach</h2>${tb2(e.cmp[0],e.cmp[1])}
+<h2>11. Conclusion</h2><div class="card">${e.conc}</div>`}
+function theory(x){const h=x.th,e=E[x.id]||{};return pageTabs(x,"t")+`<div class="tag">Theory</div><h1>${x.t}</h1>
+<h2>01. Introduction</h2><p>${h.i}</p><div class="formula">${esc(h.f)}</div>
+<h2>02. Description</h2>${list(h.p)}
+<h2>03. Algorithm / pseudocode</h2><pre>${esc(PS[x.id])}</pre>
+<h2>04. Test cases</h2>${x.lab?tb2(["Case","Input","Expected output"],x.lab.tests.map(t=>[t[0],esc(t[1]).replace(/\n/g," ⏎ "),esc(t[2]).replace(/\n/g," ⏎ ")])):"<p>Not applicable: this topic is a method of analysis, not a program.</p>"}
+<h2>05. Examples</h2>${e.dry?tb2(e.dry[0],e.dry[1]):""}
+<h2>06. Time and space complexity</h2>${tbl(h.c)}
+<h2>07. Comparison with an alternative approach</h2>${e.cmp?tb2(e.cmp[0],e.cmp[1]):"<p>Not applicable for this topic.</p>"}
+<h2>Applications</h2><p>${h.a}</p>`}
+function lab2(x){const l=x.lab,e=E[x.id],b=e.bars,m=Math.max(...b[1]);return pageTabs(x,"l")+`<div class="tag">Lab ${l.n}</div><h1>${x.t}</h1><p class="lead">${e.in}</p><h2>01. Problem definition</h2><div class="card"><dl><dt>Input</dt><dd>${e.io[0]}</dd><dt>Output</dt><dd>${e.io[1]}</dd><dt>Objective</dt><dd>${l.g}</dd></dl></div><h2>02. Picture of the idea</h2>${D[x.id]()}<h2>03. Core C++ explained</h2><pre>${esc(l.code)}</pre>${list(e.why)}<h2>04. Dry run</h2>${tb2(e.dry[0],e.dry[1])}<h2>05. Test cases</h2><p>Pick a case, then run it to see the terminal output.</p><div class="btns" id="tb">${l.tests.map((t,i)=>`<button data-i="${i}" class="${i?"":"on"}">${t[0]}</button>`).join("")}</div><div class="term" id="term"></div><div class="btns"><button class="run" id="run">▶ Run program</button></div><h2>06. Complexity</h2><p>${l.x}</p><h2>07. Growth (illustrative)</h2><div class="bars">${b[0].map((k,i)=>`<div style="height:${b[1][i]/m*100}%"><span>${k}</span></div>`).join("")}</div><p class="cap">x-axis: ${b[2]}. Illustrative shape only, not measured time; record your own timings.</p><h2>08. Comparison with an alternative</h2>${tb2(e.cmp[0],e.cmp[1])}<h2>09. Conclusion</h2><div class="card">${e.conc} ♡</div>`}
+function labOld(x){const l=x.lab;return pageTabs(x,"l")+`<div class="tag">Lab ${l.n}</div><h1>${x.t}</h1><div class="card"><b>Goal.</b> ${l.g}</div><h2>Core C++</h2><pre>${esc(l.code)}</pre><h2>Test cases</h2><div class="btns" id="tb">${l.tests.map((t,i)=>`<button data-i="${i}" class="${i?"":"on"}">${t[0]}</button>`).join("")}</div><div class="term" id="term"></div><div class="btns"><button class="run" id="run">▶ Run program</button></div><h2>Complexity</h2><p>${l.x}</p><p style="color:var(--mu);font-size:14px">Timings: run it yourself and record your own measurements for each input size.</p>`}
+function wireLab(x){wirePerf();let i=0;const t=x.lab.tests,term=$("#term");const show=()=>term.innerHTML="<b>Input</b>\n"+esc(t[i][1])+"\n\n<b>Press Run to see the output.</b>";show();
+$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.i;[...$("#tb").children].forEach(c=>c.classList.toggle("on",c==b));show()};
+$("#run").onclick=()=>{term.innerHTML="<b>C:\\DAA&gt; main.exe</b>\n"+esc(t[i][1])+"\n\n<b>Output</b>\n"+esc(t[i][2])+"\n\n<b>Process finished successfully.</b>"}}
 function route(){const r=(location.hash||"#home").slice(1),app=$("#app");let id=r.replace("-lab",""),x=T.find(y=>y.id==id);
-if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x)app.innerHTML=theory(x);else if(r=="reflection")app.innerHTML=reflection();else app.innerHTML=home();
-document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));document.body.classList.toggle("lab",!!((x&&x.lab&&r.endsWith("-lab"))||r=="reflection"||(x&&TH2[x.id]&&!r.endsWith("-lab"))));document.title=(x?x.t+" · ":"")+"DAA Notebook";if(r=="reflection")document.title="My Learning Reflection · DAA Notebook";scrollTo(0,0);toggleMenu(false)}
-function toggleMenu(o){side.classList.toggle("open",o);document.body.classList.toggle("nav-open",o);$("#burger").setAttribute("aria-expanded",o)}
-$("#burger").onclick=()=>toggleMenu(!side.classList.contains("open"));$("#closeMenu").onclick=()=>toggleMenu(false);$("#scrim").onclick=()=>toggleMenu(false);
-addEventListener("keydown",e=>{if(e.key=="Escape")toggleMenu(false)});
+if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x)app.innerHTML=theory(x);else app.innerHTML=home();
+document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));document.title=(x?x.t+" · ":"")+"DAA Notebook";scrollTo(0,0);side.classList.add("shut")}
 addEventListener("hashchange",route);route();
 </script>
 </body>
