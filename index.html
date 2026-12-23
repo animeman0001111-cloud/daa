@@ -58,7 +58,7 @@ h1{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-cli
 <main id="app"></main>
 <script>
 /* ===== EDIT YOUR PERSONAL DETAILS HERE ===== */
-const ME={name:"N.B.Varun",usn:"01FE25BCS272",roll:"438",teacher:"Prof. Sahana Dodamani",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026"};
+const ME={name:"N.B.Varun",usn:"01FE25BCS272",roll:"438",teacher:"Prof. Sahana Dodamani",uni:"KLE Technological University",dept:"Computer Science and Engineering",year:"2026",team:[]};
 /* ============================================ */
 const T=[
 {id:"master",ic:"📐",t:"Master’s Theorem",b:"Solve divide-and-conquer recurrences in three cases.",
@@ -220,13 +220,13 @@ const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,"&amp;").replace(/</g
 const list=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
 const tbl=c=>"<table><tr><th>Item</th><th>Complexity</th></tr>"+c.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>").join("")+"</table>";
 $("#brand").textContent="📓 "+ME.name.split(" ")[0]+"’s DAA Notebook";
-$("#nav").innerHTML='<a href="#home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">${x.t}</a>`).join("");
+$("#nav").innerHTML='<a href="#home">Home</a><h6>Theory</h6>'+T.map(x=>`<a href="#${x.id}" data-r="${x.id}">${x.t}</a>`).join("")+'<h6>Lab</h6>'+T.filter(x=>x.lab).map(x=>`<a href="#${x.id}-lab" data-r="${x.id}-lab">${x.t}</a>`).join("")+'<h6>Open-ended experiment</h6><a href="#oee" data-r="oee">Smart Delivery Route</a><h6>Reflections</h6><a href="#reflections" data-r="reflections">What I learned</a>';
 function cards(items,suf){return'<div class="grid">'+items.map(x=>`<a class="card" href="#${x.id}${suf}"><div class="ic">${x.ic}</div><h3>${x.t}</h3><p>${x.b}</p></a>`).join("")+"</div>"}
 function pageTabs(x,on){return`<div class="tabs"><a href="#${x.id}" class="${on=="t"?"on":""}">Theory</a>${x.lab?`<a href="#${x.id}-lab" class="${on=="l"?"on":""}">Lab</a>`:""}</div>`}
 function home(){return`<div class="tag">Student learning portfolio</div><h1>Design &amp; Analysis of Algorithms</h1>
 <p class="lead">A notebook of seven algorithm topics: how each one works, what it costs, and a C++ lab with runnable test cases.</p>
 <div class="card"><dl><dt>Student</dt><dd>${ME.name}</dd><dt>University seat no.</dt><dd>${ME.usn}</dd><dt>Roll no.</dt><dd>${ME.roll}</dd><dt>Course teacher</dt><dd>${ME.teacher}</dd><dt>University</dt><dd>${ME.uni}</dd><dt>Department</dt><dd>${ME.dept}</dd></dl></div>
-<h2>Topics</h2>${cards(T,"")}<h2>About</h2><p>Each topic has a theory page (idea, steps, worked example, complexity, applications) and, for six of them, a lab page with the core C++ code, a goal, complexity and a test-case terminal.</p>`}
+<h2>Topics</h2>${cards(T,"")}<h2>Project and reflection</h2><div class="grid"><a class="card" href="#oee"><div class="ic">🚚</div><h3>Open-ended experiment</h3><p>Smart delivery route optimization, a team project.</p></a><a class="card" href="#reflections"><div class="ic">🪞</div><h3>Reflections</h3><p>What I learned from the course.</p></a></div><h2>About</h2><p>Each topic has a theory page (idea, steps, worked example, complexity, applications) and, for six of them, a lab page with the core C++ code, a goal, complexity and a test-case terminal.</p>`}
 function theory0(x){const h=x.th;return pageTabs(x,"t")+`<div class="tag">Theory</div><h1>${x.t}</h1><p class="lead">${h.i}</p><div class="formula">${esc(h.f)}</div><h2>How it works</h2>${list(h.p)}<h2>Complexity</h2>${tbl(h.c)}<h2>Applications</h2><p>${h.a}</p>`}
 E.master={dry:[["Recurrence","a","b","f(n)","Case","Result"],[["T(n) = T(n/2) + 1","1","2","1","2","Θ(log n)"],["T(n) = 2T(n/2) + n","2","2","n","2","Θ(n log n)"],["T(n) = 3T(n/2) + n","3","2","n","1","Θ(n^1.585)"],["T(n) = 2T(n/2) + n²","2","2","n²","3","Θ(n²)"]]]};
 E.tsp.dry[1].splice(4,2,E.tsp.dry[1][5],E.tsp.dry[1][4]);
@@ -511,6 +511,80 @@ E.toposort.conc="We implemented Kahn’s algorithm using in-degree counts and an
 E.skiplists.conc="We built a skip list with our own random-level generator and searched it using the move-right-then-drop-down rule. The sorted bottom level confirmed that insertions kept the keys in order, and present and absent keys were reported correctly. Expected time per operation is O(log n), though the worst case is O(n) if the random levels turn out badly. A skip list gives balanced-tree speed with much simpler code.";
 E.boyermoore.conc="We implemented Boyer–Moore with the bad-character rule, comparing the pattern from right to left. On the sample text only three alignments were needed to find the match at index 5, and overlapping matches and a pattern longer than the text were handled correctly. The best case is O(n/m) and the worst case is O(nm), but typical text is searched in sublinear time. Adding the good-suffix rule would improve the worst case further.";
 E.tsp.conc="We solved the Travelling Salesperson Problem exactly by trying every ordering of the cities after fixing city 0 as the start. For the four-city example the best tour is 0 → 1 → 3 → 2 → 0 with cost 80, which matches the hand calculation. The number of tours grows as (n − 1)!, so brute force is usable only up to about ten cities. Dynamic programming (Held–Karp) or heuristics are needed for larger inputs.";
+const M4="4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0\n",M3="3\n0 5 10\n5 0 8\n10 8 0\n";
+const OT=[["Positive: normal route",M4+"1","Delivery Route: 1 -> 2 -> 4 -> 3 -> 1\nTotal Travelling Distance: 80"],["Positive: start at 2",M4+"2","Delivery Route: 2 -> 1 -> 3 -> 4 -> 2\nTotal Travelling Distance: 80"],["Positive: three locations",M3+"1","Delivery Route: 1 -> 2 -> 3 -> 1\nTotal Travelling Distance: 23"],["Negative: invalid start",M3+"5","Invalid starting location."],["Negative: no complete route","3\n0 10 -1\n10 0 -1\n-1 -1 0\n1","Delivery Route: 1 -> 2\nNo complete delivery route exists."],["Negative: no return path","3\n0 5 10\n5 0 8\n-1 8 0\n1","Delivery Route: 1 -> 2 -> 3\nReturn route is not possible."]];
+const OPS=`START
+1. Read N, the distance matrix and the starting location
+2. Mark every location unvisited, then mark the start visited
+3. current = start; total = 0; print start
+4. Repeat N - 1 times:
+       find the unvisited location nearest to current
+       (a distance of -1 means there is no direct path)
+       if none exists: print "No complete route exists"; STOP
+       total = total + distance; current = nearest
+       mark it visited; print it
+5. If there is no direct path from current to start:
+       print "Return route is not possible"; STOP
+6. total = total + distance(current, start)
+7. Print the start again and the total distance
+STOP`;
+const OCODE=`#include <iostream>
+using namespace std;
+int d[20][20], n;
+bool visited[20];
+int findNearest(int cur) {
+    int best = -1, minD = 1000000000;
+    for (int i = 0; i < n; i++)
+        if (!visited[i] && d[cur][i] != -1 && d[cur][i] < minD) {
+            minD = d[cur][i]; best = i;
+        }
+    return best;
+}
+void optimizeRoute(int start) {
+    int cur = start, total = 0;
+    visited[cur] = true;
+    cout << "Delivery Route: " << cur + 1;
+    for (int c = 1; c < n; c++) {
+        int nxt = findNearest(cur);
+        if (nxt == -1) { cout << endl << "No complete delivery route exists." << endl; return; }
+        total += d[cur][nxt]; cur = nxt; visited[cur] = true;
+        cout << " -> " << cur + 1;
+    }
+    if (d[cur][start] == -1) { cout << endl << "Return route is not possible." << endl; return; }
+    total += d[cur][start];
+    cout << " -> " << start + 1 << endl << "Total Travelling Distance: " << total << endl;
+}
+int main() {
+    int start; cin >> n;
+    if (n <= 0 || n > 20) { cout << "Invalid number of locations." << endl; return 0; }
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) {
+            cin >> d[i][j];
+            if (d[i][j] < -1 || (i == j && d[i][j] != 0) || (i != j && d[i][j] == 0)) {
+                cout << "Invalid distance matrix." << endl; return 0;
+            }
+        }
+    cin >> start;
+    if (start < 1 || start > n) { cout << "Invalid starting location." << endl; return 0; }
+    optimizeRoute(start - 1);
+    return 0;
+}`;
+function oee(){return `<div class="tag">Open-ended experiment · team project</div><h1>Smart Delivery Route Optimization System</h1><p class="lead">A delivery person must visit every location once and return to the start. We model the city as a weighted graph and build the route with the greedy nearest-neighbour method.</p><div class="card"><b>Team project.</b> This experiment was completed by a team of four.${ME.team.length?" Members: "+ME.team.join(", ")+".":""}</div>
+<h2>01. Problem statement and objectives</h2><p>Locations are vertices and distances are weighted edges. At each step the algorithm moves to the nearest unvisited location, then returns to the start. It gives an approximate answer to the Travelling Salesperson Problem, not a guaranteed shortest route.</p>${list(["Represent locations and distances with a weighted graph.","Implement the greedy nearest-neighbour algorithm.","Visit every location exactly once and return to the start.","Keep the total travelling distance low.","Analyse the time and space complexity."])}
+<h2>02. Analysis of the problem</h2>${tb2(["Component","Role"],[["Weighted graph","Vertices are locations, edges are routes, weights are distances."],["Adjacency matrix","Stores the distance between every pair; −1 means no direct path."],["Visited array","Stops a location from being visited twice."],["Greedy method","Picks the nearest unvisited location at every step."]])}${D.tsp()}<p class="cap">The four-location example (locations 1 to 4 drawn as A to D); the highlighted route 1 → 2 → 4 → 3 → 1 costs 80.</p>
+<h2>03. Justification of the data structure and technique</h2>${tb2(["Choice","Why"],[["Weighted graph","Natural model for locations joined by routes of different length."],["Adjacency matrix","Any distance is read in O(1) time, which keeps the code simple for small and medium networks."],["Visited array","Marks visited locations and shows which remain."],["Greedy nearest neighbour","Simple and quick; far cheaper than checking every possible route, but only approximate."]])}
+<h2>04. Design of the algorithm</h2><pre>${esc(OPS)}</pre>
+<h2>05. Analysis of the algorithm</h2><h3>Time complexity</h3>${tb2(["Operation","Time"],[["Reading the distance matrix","O(V²)"],["Initialising the visited array","O(V)"],["Finding the nearest location","O(V) per step"],["Repeating for all locations","O(V²)"],["Returning to the start","O(1)"],["Total (best, average and worst)","O(V²)"]])}<h3>Space complexity</h3>${tb2(["Structure","Space"],[["Distance matrix","O(V²)"],["Visited array","O(V)"],["Route storage","O(V)"],["Total","O(V²)"]])}
+<h2>06. C++ code</h2><p>Plain C++ with only &lt;iostream&gt;, written to match the rest of this portfolio.</p><pre>${esc(OCODE)}</pre>
+<h2>07. Sample test cases</h2><p>Three positive and three negative cases. Pick one, then run it.</p><div class="btns" id="tb">${OT.map((t,i)=>`<button data-i="${i}" class="${i?"":"on"}">${t[0]}</button>`).join("")}</div><div class="term" id="term"></div><div class="btns"><button class="run" id="run">▶ Run program</button></div>
+<h2>08. Conclusion</h2><div class="card">The experiment modelled a delivery network as a weighted graph in an adjacency matrix and solved it with the greedy nearest-neighbour method. The program built the expected route for every positive test and reported all three error conditions correctly. Time and space complexity are both O(V²). The method is fast and simple, but it only approximates the Travelling Salesperson Problem and does not guarantee the shortest route.</div>`}
+function wireO(){let i=0;const term=$("#term");const show=()=>term.innerHTML="<b>Input</b>\n"+esc(OT[i][1])+"\n\n<b>Press Run to see the output.</b>";show();$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.i;[...$("#tb").children].forEach(c=>c.classList.toggle("on",c==b));show()};$("#run").onclick=()=>{term.innerHTML="<b>$ ./main</b>\n"+esc(OT[i][1])+"\n\n<b>Output</b>\n"+esc(OT[i][2])}}
+function refl(){return `<div class="tag">Reflections</div><h1>What this course taught me</h1><p class="lead">Design and Analysis of Algorithms changed how I look at a program. I used to ask only whether it gave the right answer; now I also ask how its time and memory grow as the input grows.</p>
+<h2>What I learned</h2>${list(["How divide and conquer, backtracking, greedy methods and brute force differ, and when each one fits.","How to solve recurrences with the Master’s Theorem and check the answer on examples.","How Strassen’s algorithm trades extra additions for fewer multiplications.","How topological sorting, skip lists and Boyer–Moore work, including dry runs on small inputs.","How to compare an algorithm with an alternative using best, average and worst case analysis."])}
+<h2>Skills developed</h2>${list(["Analytical thinking and breaking a problem into smaller parts.","Writing C++ with only basic arrays and functions, without library helpers.","Tracing an algorithm by hand with a dry run.","Designing test cases, including boundary and error cases.","Explaining ideas clearly with pseudocode, tables and graphs."])}
+<h2>Challenges faced</h2><p>Recursive algorithms such as permutation generation and Strassen’s method were hard to follow until I traced them on paper. Replacing library containers with arrays meant writing my own queue, swap and string length. Test cases for error conditions needed as much thought as the normal ones.</p>
+<h2>Working in a team</h2><p>The open-ended experiment was done in a team of four. Agreeing on the data structures and the algorithm first, and then checking one another’s results, showed me how much a shared design helps.</p>
+<h2>Final reflection</h2><div class="card">Overall, this course made me more careful and more confident. I can now choose an algorithm for a problem, justify the choice and explain what it costs. I plan to carry these habits into future projects.</div>`}
 const pw=q=>Math.abs(q-Math.round(q))<1e-9?(Math.round(q)==0?"1":Math.round(q)==1?"n":"n^"+Math.round(q)):"n^"+q.toFixed(3);
 const ms=(a,b,d)=>{const p=Math.log(a)/Math.log(b),e=1e-9;if(d<p-e)return[p,1,"Θ("+pw(p)+")"];if(Math.abs(d-p)<e){const w=pw(p);return[p,2,"Θ("+(w=="1"?"":w+" ")+"log n)"]}return[p,3,"Θ("+pw(d)+")"]};
 const MT=()=>{const R=[["Binary search",1,2,0],["Merge sort",2,2,1],["Three half-size subproblems",3,2,1],["Heavy outside work",2,2,2],["Balanced at n²",4,2,2],["One subproblem, linear work",1,2,1]];return "<p>Each test gives T(n) = aT(n/b) + n^d and the answer the theorem should produce.</p>"+tb2(["Test","Recurrence","p = log_b a","Case","Expected"],R.map(r=>{const s=ms(r[1],r[2],r[3]);return[r[0],(r[1]==1?"":r[1])+"T(n/"+r[2]+") + "+pw(r[3]),s[0].toFixed(3),s[1],s[2]]}))+'<h3>Try your own</h3><div class="btns">a <input id="ma" type="number" value="2" style="width:70px;padding:6px"> b <input id="mb" type="number" value="2" style="width:70px;padding:6px"> f(n) = n^ <input id="md" type="number" value="1" step="any" style="width:70px;padding:6px"> <button class="run" id="mr">▶ Run</button></div><div class="term" id="mo">Press Run to apply the theorem.</div>'};
@@ -554,7 +628,7 @@ function wireLab(x){wirePerf();let i=0;const t=x.lab.tests,term=$("#term");const
 $("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.i;[...$("#tb").children].forEach(c=>c.classList.toggle("on",c==b));show()};
 $("#run").onclick=()=>{term.innerHTML="<b>C:\\DAA&gt; main.exe</b>\n"+esc(t[i][1])+"\n\n<b>Output</b>\n"+esc(t[i][2])+"\n\n<b>Process finished successfully.</b>"}}
 function route(){const r=(location.hash||"#home").slice(1),app=$("#app");let id=r.replace("-lab",""),x=T.find(y=>y.id==id);
-if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x){app.innerHTML=theory(x);if(id=="master")wireM()}else app.innerHTML=home();
+if(x&&r.endsWith("-lab")&&x.lab){app.innerHTML=lab(x);wireLab(x)}else if(x){app.innerHTML=theory(x);if(id=="master")wireM()}else if(r=="oee"){app.innerHTML=oee();wireO()}else if(r=="reflections")app.innerHTML=refl();else app.innerHTML=home();
 document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));document.title=(x?x.t+" · ":"")+"DAA Notebook";scrollTo(0,0);side.classList.add("shut")}
 addEventListener("hashchange",route);route();
 </script>
